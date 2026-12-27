@@ -7,6 +7,14 @@ Orbit402 solves two real bottlenecks in autonomous AI agent commerce:
 
 Orbit402 pairs a **Stellar Soroban smart contract** (`Orbit402BudgetEscrow`) with a drop-in **OpenAI-compatible x402 reverse proxy** (`gateway/`) and a zero-dependency **Live Inspector & Playground UI**. Any self-hosted GPU inference engine (`hymt3-rt`, `llama.cpp`, `vLLM`, `Ollama`) becomes a pay-per-token Stellar USDC/XLM API with on-chain spending guardrails and automatic unused-escrow refunds.
 
+## Live Zero-Install Interactive Playground
+
+**Open the hosted playground:** https://nooobkevin.github.io/orbit402/
+
+![Orbit402 Live Inspector Playground](docs/screenshot-playground.png)
+
+The GitHub Pages edition is 100% static, zero-dependency, and requires no install, backend, wallet, or secret. It fetches **live Stellar Testnet Horizon verification** for contract `CB6KVKYI7GF3HRHUKHE3652SSMQQE7D7GRJ42NA62FGJKIQVQS4ZKG5L` and the verified `reserve_call` / `settle_call` transactions, showing green ledger badges only after Horizon confirms `successful: true` plus the XDR-decoded contract and function match. It then runs an exact browser-side mirror of the Soroban escrow state machine through HTTP 402 → `reserve_call` → streaming completion → `settle_call` → automatic refund and the full 5-step guardrail suite. The page clearly labels live Testnet RPC proof separately from the in-browser sandbox mirror.
+
 ## Why Stellar Soroban Makes Sub-Cent AI Refunds Viable
 
 Metered AI inference has a unique payment shape: the provider must reserve a worst-case quote before generation, then settle the exact token cost after generation. That leaves 50%–85% of the reserved escrow unused on a typical call. Returning that change only works economically if settlement is **fast** and **cheap**:
@@ -52,7 +60,15 @@ sequenceDiagram
 
 ## Judge 60-Second Verification
 
-### 1. Start the Live Inspector & Playground (exact one command)
+### Fastest path: zero-install hosted playground
+
+Open **https://nooobkevin.github.io/orbit402/** in any modern browser.
+
+1. Wait for both Horizon transaction badges and the contract badge to turn green (`reserve_call` ledger `#6,475,702`, `settle_call` ledger `#6,475,703`).
+2. Click **Run 402 → Auto-Refund Flow** to watch the full 402 → reserve → streaming completion → settle → automatic refund cycle and inspect the receipt JSON.
+3. Click **Run 5-Step Verification** to execute metered settlement + refund, replay 409, rogue-provider 403, per-call-cap 403, and upstream 502 full refund directly in the browser sandbox mirror.
+
+### Local gateway option (exact one command)
 
 ```bash
 cd gateway && npm install && ORBIT402_UPSTREAM_URL=mock npm start
@@ -148,3 +164,4 @@ To re-deploy fresh Testnet accounts and generate a new `testnet-proof.json`, run
 - Soroban smart contract compiles cleanly with `soroban-sdk 30.1.0` (`0 warnings`), passes 4/4 Rust unit tests, and is live and verified on **Stellar Testnet** (`CB6KVKYI7GF3HRHUKHE3652SSMQQE7D7GRJ42NA62FGJKIQVQS4ZKG5L`).
 - Gateway passes automated E2E + dashboard tests (including real Ed25519 signature checks, Soroban XDR tx building, SSE streaming, replay/cap/rogue-provider blocking, upstream 502 refund, live `hymt3-rt` GPU metering, dashboard HTML/JS validity, and no-secret `/api/state` checks), 6/6 live demo showcase checks, and 6/6 containerized `podman` checks.
 - Local playground mode runs an exact in-memory mirror of the Soroban escrow state machine for zero-setup judging, while `ORBIT402_MODE=testnet` verifies live Soroban RPC transaction hashes and builds unsigned Soroban XDR invocations.
+- The static GitHub Pages playground fetches live Stellar Testnet Horizon transaction and operation XDR proof, then runs the same escrow state-machine mirror entirely in-browser with deterministic mock completion text. It never requests, stores, or embeds private keys or webhook tokens.

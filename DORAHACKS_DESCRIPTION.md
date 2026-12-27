@@ -2,6 +2,12 @@
 
 **Tagline:** Pay-per-token AI inference with Soroban spending guardrails and atomic unused-escrow refunds.
 
+## Live Interactive Demo (Zero Install)
+
+**Open in your browser:** https://nooobkevin.github.io/orbit402/
+
+The hosted GitHub Pages playground needs no install, backend, wallet, or API key. It verifies the deployed contract and the `reserve_call` / `settle_call` transactions live from Stellar Testnet Horizon, then runs a full in-browser mirror of the Soroban escrow lifecycle and 5-step guardrail suite. Live Testnet RPC proof and the browser sandbox mirror are clearly labeled separately.
+
 ## The Problem
 
 Autonomous AI agents need to buy variable-length LLM inference, but they cannot safely hold unbounded wallets.
@@ -71,7 +77,15 @@ https://github.com/nooobkevin/orbit402
 
 ## Judge 60-Second Verification
 
-Start the gateway and Live Inspector with one command:
+Fastest path — open the zero-install hosted playground:
+
+https://nooobkevin.github.io/orbit402/
+
+1. Confirm the live green Horizon badges for the contract plus the verified `reserve_call` and `settle_call` transactions.
+2. Click **Run 402 → Auto-Refund Flow** to watch HTTP 402 → sandbox `reserve_call` → streaming completion → `settle_call` → automatic refund percentage and receipt JSON.
+3. Click **Run 5-Step Verification** to verify metered settlement plus refund, replay block, rogue provider block, per-call cap block, and upstream 502 full refund in-browser.
+
+Or run the local gateway and Live Inspector with one command:
 
 ```bash
 cd gateway && npm install && ORBIT402_UPSTREAM_URL=mock npm start
@@ -105,10 +119,10 @@ cd gateway && npm run demo
 
 The Soroban contract is deployed and verified on Stellar Testnet.
 
-The zero-setup browser playground runs an exact in-memory mirror of the Soroban escrow state machine.
+The static GitHub Pages playground fetches live Stellar Testnet Horizon proof and runs an exact in-browser mirror of the Soroban escrow state machine with deterministic mock completion text.
 
 Set `ORBIT402_MODE=testnet` with the verified contract ID to enable Soroban RPC transaction verification.
 
 Private keys are signed server-side with an ephemeral demo keypair and are never returned to the browser.
 
-All Rust contract tests, gateway tests, live demo checks and container checks pass without regressions.
+The hosted playground never requests, stores, or embeds private keys or webhook tokens. All Rust contract tests, gateway tests, live demo checks and container checks pass without regressions.
