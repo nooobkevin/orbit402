@@ -12,6 +12,7 @@ import {
   signReserveAuthorization,
   verifyReserveAuthorization,
 } from './ledger.mjs';
+import { buildDeploymentInfo } from './deployment.mjs';
 import { SorobanRpcClient } from './stellar-rpc.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -69,6 +70,9 @@ export function createOrbit402Server(options = {}) {
           contractId,
         })
       : null;
+  const deploymentInfo = buildDeploymentInfo({ mode, networkPassphrase, contractId });
+  const network = deploymentInfo.activeNetwork;
+  const networkLabel = deploymentInfo.activeNetworkLabel;
 
   const demoOwner = options.demoOwner || Keypair.random();
   const demoAgent = options.demoAgent || Keypair.random();
@@ -346,9 +350,12 @@ export function createOrbit402Server(options = {}) {
 
     const url = new URL(req.url || '/', 'http://localhost');
 
-    if (req.method === 'GET' && url.pathname === '/') {
+    if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/dashboard')) {
       if (fs.existsSync(indexHtmlPath)) {
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        res.writeHead(200, {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'no-store',
+        });
         return res.end(fs.readFileSync(indexHtmlPath, 'utf8'));
       }
       return sendJson(res, 200, { name: 'Orbit402 Gateway', status: 'ok' });
@@ -358,32 +365,38 @@ export function createOrbit402Server(options = {}) {
       return sendJson(res, 200, {
         status: 'ok',
         mode,
+        network,
         upstreamUrl,
         contractId,
+        verifiedContractId: deploymentInfo.contractId,
         providerAddress,
         assetCode,
       });
     }
 
+    if (req.method === 'GET' && url.pathname === '/api/deployment') {
+      return sendJson(res, 200, deploymentInfo);
+    }
+
     if (req.method === 'GET' && url.pathname === '/api/state') {
       return sendJson(res, 200, {
         mode,
+        network,
+        networkLabel,
+        networkPassphrase,
         upstreamUrl,
+        contractId,
         providerAddress,
         demoAgentPublicKey: demoAgent.publicKey(),
-        demoAgentSecret: mode === 'local' ? demoAgent.secret() : null,
         demoRogueProviderPublicKey: demoRogueProvider.publicKey(),
-        managedAgentSecrets:
-          mode === 'local'
-            ? Object.fromEntries(
-                Array.from(demoAgentKeypairs.entries()).map(([pubKey, keypair]) => [pubKey, keypair.secret()]),
-              )
-            : {},
+        managedAgents: Array.from(demoAgentKeypairs.keys()),
+        signingMode: 'Server-side demo signer; private keys never leave the gateway process.',
         pricing: {
           pricePerPromptToken: pricing.pricePerPromptToken.toString(),
           pricePerCompletionToken: pricing.pricePerCompletionToken.toString(),
           minFee: pricing.minFee.toString(),
         },
+        deployment: deploymentInfo,
         ledger: ledger.snapshot(),
       });
     }

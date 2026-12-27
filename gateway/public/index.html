@@ -3,240 +3,1135 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Orbit402 — Stellar Soroban x402 Metered AI Inference Gateway</title>
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="Orbit402 Live Inspector & Playground — Stellar Soroban x402 metered AI inference with atomic escrow refunds." />
+  <title>Orbit402 — Live Inspector & Playground</title>
   <style>
-    :root { --bg:#0b1020; --panel:#131b33; --panel2:#0e1529; --border:#253259; --text:#e8eefc; --muted:#95a4c7; --accent:#5be4a8; --warn:#fbbf24; --danger:#f87171; --blue:#60a5fa; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
-    .wrap { max-width:1200px; margin:0 auto; padding:24px; }
-    header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:20px; gap:16px; flex-wrap:wrap; }
-    h1 { margin:0; font-size:1.5rem; letter-spacing:-0.02em; }
-    h3 { margin:0 0 10px 0; font-size:1.05rem; }
-    h4 { margin:14px 0 6px 0; font-size:0.9rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
-    .badge { font-size:12px; padding:4px 10px; border-radius:999px; background:#18274a; border:1px solid var(--border); color:var(--accent); font-family:monospace; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:20px; }
-    .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:18px; }
-    .grid .card { margin-bottom:0; }
-    .kpi-label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; }
-    .kpi-val { font-size:1.4rem; font-weight:700; margin-top:6px; font-family:monospace; }
-    .cols { display:grid; grid-template-columns:1.18fr 0.82fr; gap:18px; align-items:start; }
-    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-    .form-grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
-    @media (max-width:900px){ .cols, .form-grid, .form-grid-3 { grid-template-columns:1fr; } }
-    textarea, input, select { width:100%; background:#0a0f1d; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:9px 10px; font-family:inherit; font-size:13px; }
-    button { cursor:pointer; border:none; border-radius:8px; padding:9px 14px; font-weight:600; font-size:13px; background:var(--accent); color:#06121b; margin:4px 6px 4px 0; transition:opacity 0.15s; }
-    button:hover { opacity:0.9; }
-    button:disabled { opacity:0.55; cursor:wait; }
-    button.hero { background:linear-gradient(135deg, #5be4a8, #60a5fa); color:#05101d; padding:11px 18px; font-size:14px; }
-    button.sec { background:#1e2c52; color:var(--text); border:1px solid var(--border); }
-    button.warn { background:var(--warn); color:#1a1200; }
-    button.danger { background:var(--danger); color:#210505; }
-    button.sm { padding:5px 10px; font-size:12px; margin:0; }
-    pre { background:#080c17; border:1px solid var(--border); border-radius:8px; padding:12px; overflow:auto; font-size:12px; max-height:320px; margin:0; white-space:pre-wrap; word-break:break-all; }
-    .mono { font-family:monospace; font-size:12px; color:var(--muted); word-break:break-all; }
-    .evt { border-bottom:1px solid #1d2848; padding:8px 0; font-size:12px; font-family:monospace; }
-    .row { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
-    .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; font-family:monospace; }
-    .pill.pass { background:rgba(91,228,168,0.16); color:var(--accent); border:1px solid rgba(91,228,168,0.45); }
-    .pill.fail { background:rgba(248,113,113,0.16); color:var(--danger); border:1px solid rgba(248,113,113,0.45); }
-    .pill.info { background:rgba(96,165,250,0.16); color:var(--blue); border:1px solid rgba(96,165,250,0.45); }
-    table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }
-    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #1f2b4d; vertical-align:top; }
-    th { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:0.05em; }
-    .subpanel { background:var(--panel2); border:1px solid #1e2a4a; border-radius:10px; padding:12px; margin-top:12px; }
-    .snippet-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px; }
-    .status-note { font-size:12px; color:var(--accent); margin-top:6px; min-height:18px; font-family:monospace; }
-    .status-note.err { color:var(--danger); }
+    :root {
+      --bg: #050914;
+      --bg-soft: #08101f;
+      --panel: #0d162b;
+      --panel-2: #091224;
+      --panel-3: #071021;
+      --border: #1d2c4f;
+      --border-bright: #2d467c;
+      --text: #edf3ff;
+      --muted: #93a5ca;
+      --dim: #64779f;
+      --accent: #5be4a8;
+      --accent-2: #52b9ff;
+      --cyan: #6ee7ff;
+      --warn: #f7c65f;
+      --danger: #fb7185;
+      --violet: #a78bfa;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.45;
+      background:
+        radial-gradient(1100px 560px at 8% -12%, rgba(82, 185, 255, 0.15), transparent 62%),
+        radial-gradient(900px 520px at 96% 2%, rgba(91, 228, 168, 0.11), transparent 58%),
+        var(--bg);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 78%);
+    }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; }
+    code { font-family: var(--mono); }
+    .shell {
+      position: relative;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 22px 20px 36px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .brand-logo { width: 44px; height: 44px; flex: 0 0 auto; filter: drop-shadow(0 0 16px rgba(91, 228, 168, 0.2)); }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .brand-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      border: 1px solid rgba(91, 228, 168, 0.32);
+      background: rgba(91, 228, 168, 0.08);
+      border-radius: 999px;
+      padding: 3px 7px;
+    }
+    .brand-sub { margin-top: 2px; color: var(--muted); font-size: 12px; }
+    .top-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 26, 51, 0.86);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      white-space: nowrap;
+    }
+    .badge.green { color: var(--accent); border-color: rgba(91, 228, 168, 0.36); background: rgba(91, 228, 168, 0.08); }
+    .badge.blue { color: var(--accent-2); border-color: rgba(82, 185, 255, 0.36); background: rgba(82, 185, 255, 0.08); }
+    .badge.amber { color: var(--warn); border-color: rgba(247, 198, 95, 0.36); background: rgba(247, 198, 95, 0.08); }
+    .badge.red { color: var(--danger); border-color: rgba(251, 113, 133, 0.4); background: rgba(251, 113, 133, 0.08); }
+    .badge.violet { color: var(--violet); border-color: rgba(167, 139, 250, 0.36); background: rgba(167, 139, 250, 0.08); }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(91, 228, 168, 0.12);
+      display: inline-block;
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 4px rgba(91, 228, 168, 0.12); }
+      50% { opacity: 0.64; box-shadow: 0 0 0 7px rgba(91, 228, 168, 0.04); }
+    }
+    .card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(15, 27, 53, 0.94), rgba(9, 17, 35, 0.94));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.025);
+    }
+    .eyebrow, .field-label {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+    .eyebrow { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 12px; font-size: clamp(1.35rem, 2.1vw, 1.85rem); letter-spacing: -0.035em; }
+    h2 { margin-bottom: 0; font-size: 1.08rem; letter-spacing: -0.015em; }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .deployment-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+      gap: 22px;
+      margin-bottom: 16px;
+      padding: 22px;
+      overflow: hidden;
+    }
+    .deployment-card::after {
+      content: "";
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      right: -180px;
+      top: -280px;
+      background: radial-gradient(circle, rgba(82, 185, 255, 0.15), transparent 68%);
+      pointer-events: none;
+    }
+    .deployment-main { position: relative; z-index: 1; min-width: 0; }
+    .contract-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(91, 228, 168, 0.28);
+      background: linear-gradient(135deg, rgba(91, 228, 168, 0.075), rgba(82, 185, 255, 0.045));
+      margin-bottom: 13px;
+    }
+    .contract-id {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--accent);
+      overflow-wrap: anywhere;
+      letter-spacing: 0.01em;
+    }
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .meta-strip > div {
+      min-width: 0;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(45, 70, 124, 0.55);
+      background: rgba(6, 12, 27, 0.52);
+    }
+    .meta-label { display: block; margin-bottom: 3px; color: var(--dim); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .meta-strip > div > span:last-child, .meta-strip > div > code { color: var(--text); font-size: 12px; overflow-wrap: anywhere; }
+    .meta-strip > div > span:last-child { font-family: var(--mono); }
+    .action-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 9px 13px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn:active { transform: translateY(0); }
+    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent-2);
+      outline-offset: 2px;
+    }
+    .btn.primary {
+      color: #04111a;
+      background: linear-gradient(135deg, #5be4a8, #52b9ff);
+      box-shadow: 0 8px 24px rgba(82, 185, 255, 0.2);
+    }
+    .btn.big { padding: 11px 17px; font-size: 13px; }
+    .btn.ghost { color: var(--text); background: rgba(18, 31, 60, 0.8); border-color: var(--border); }
+    .btn.ghost:hover { border-color: var(--border-bright); }
+    .btn.danger-ghost { color: var(--danger); background: rgba(251, 113, 133, 0.06); border-color: rgba(251, 113, 133, 0.35); }
+    .btn.small { padding: 6px 9px; font-size: 11px; }
+    .btn:disabled { opacity: 0.5; cursor: wait; transform: none; }
+    .proof-panel {
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(45, 70, 124, 0.6);
+      background: rgba(6, 12, 27, 0.55);
+      border-radius: 13px;
+      padding: 12px;
+      min-width: 0;
+    }
+    .proof-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 9px; }
+    .proof-list { display: grid; gap: 5px; max-height: 380px; overflow: auto; padding-right: 3px; }
+    .proof-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 2px 10px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .proof-item:hover { background: rgba(82, 185, 255, 0.07); border-color: rgba(82, 185, 255, 0.24); }
+    .proof-label { font-family: var(--mono); font-size: 11px; color: var(--text); }
+    .proof-detail { grid-column: 1 / 2; font-size: 10px; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .proof-hash { grid-column: 2; grid-row: 1 / 3; align-self: center; font-family: var(--mono); font-size: 10px; color: var(--accent-2); white-space: nowrap; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      padding: 15px 16px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: linear-gradient(180deg, rgba(14, 25, 49, 0.9), rgba(8, 15, 32, 0.9));
+    }
+    .kpi-card.accent { border-color: rgba(91, 228, 168, 0.32); background: linear-gradient(180deg, rgba(91, 228, 168, 0.08), rgba(8, 15, 32, 0.9)); }
+    .kpi-label { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .kpi-value {
+      margin-top: 7px;
+      font-family: var(--mono);
+      font-size: clamp(1rem, 1.45vw, 1.28rem);
+      font-weight: 750;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+    .kpi-card.accent .kpi-value { color: var(--accent); }
+    .kpi-sub { margin-top: 4px; font-family: var(--mono); font-size: 10px; color: var(--dim); line-height: 1.4; }
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(360px, 0.88fr);
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 16px;
+    }
+    .stack { display: grid; gap: 16px; min-width: 0; }
+    .form-row { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 10px; margin-bottom: 12px; }
+    .field { min-width: 0; }
+    .field label, .field-label { display: block; margin-bottom: 5px; }
+    textarea, input, select {
+      width: 100%;
+      color: var(--text);
+      background: #060d1d;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 13px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    textarea { resize: vertical; min-height: 78px; }
+    input:focus, select:focus, textarea:focus { border-color: rgba(82, 185, 255, 0.65); box-shadow: 0 0 0 3px rgba(82, 185, 255, 0.08); outline: none; }
+    .field label { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .progress-wrap {
+      height: 3px;
+      margin: 14px 0 13px;
+      border-radius: 999px;
+      background: rgba(45, 70, 124, 0.45);
+      overflow: hidden;
+    }
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      box-shadow: 0 0 14px rgba(91, 228, 168, 0.4);
+      transition: width 0.35s ease;
+    }
+    .pipeline {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+    }
+    .stage {
+      position: relative;
+      min-height: 110px;
+      padding: 11px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(7, 14, 30, 0.78);
+      transition: border-color 0.22s, background 0.22s, transform 0.22s, box-shadow 0.22s;
+    }
+    .stage[data-state="active"] {
+      border-color: rgba(82, 185, 255, 0.72);
+      background: rgba(82, 185, 255, 0.09);
+      transform: translateY(-1px);
+      box-shadow: 0 0 0 1px rgba(82, 185, 255, 0.13), 0 0 26px rgba(82, 185, 255, 0.12);
+    }
+    .stage[data-state="done"] {
+      border-color: rgba(91, 228, 168, 0.5);
+      background: rgba(91, 228, 168, 0.065);
+    }
+    .stage[data-state="error"] {
+      border-color: rgba(251, 113, 133, 0.62);
+      background: rgba(251, 113, 133, 0.075);
+    }
+    .stage-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+    .stage-index { font-family: var(--mono); font-size: 10px; color: var(--dim); }
+    .stage-state { font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: 0.08em; color: var(--dim); }
+    .stage[data-state="active"] .stage-state { color: var(--accent-2); }
+    .stage[data-state="done"] .stage-state { color: var(--accent); }
+    .stage[data-state="error"] .stage-state { color: var(--danger); }
+    .stage-title { font-size: 12px; font-weight: 750; line-height: 1.3; }
+    .stage-title code { font-size: 11px; }
+    .stage-detail { margin-top: 6px; font-family: var(--mono); font-size: 10px; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+    .status-line {
+      margin-top: 12px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(45, 70, 124, 0.55);
+      background: rgba(5, 11, 25, 0.62);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      overflow-wrap: anywhere;
+    }
+    .status-line.success { color: var(--accent); border-color: rgba(91, 228, 168, 0.3); background: rgba(91, 228, 168, 0.06); }
+    .status-line.error { color: var(--danger); border-color: rgba(251, 113, 133, 0.32); background: rgba(251, 113, 133, 0.06); }
+    .status-line.small { margin-top: 8px; min-height: 16px; padding: 0; border: 0; background: transparent; }
+    .empty-state, .error-box {
+      padding: 15px;
+      border-radius: 11px;
+      border: 1px dashed rgba(45, 70, 124, 0.7);
+      background: rgba(5, 11, 25, 0.48);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .error-box { border-style: solid; border-color: rgba(251, 113, 133, 0.36); background: rgba(251, 113, 133, 0.06); color: #ffc2cc; font-family: var(--mono); font-size: 11px; }
+    .receipt-visual { display: grid; gap: 12px; }
+    .receipt-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .receipt-model { margin-top: 3px; font-family: var(--mono); font-size: 12px; color: var(--text); }
+    .receipt-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .metric { padding: 11px; border: 1px solid var(--border); border-radius: 10px; background: rgba(6, 12, 27, 0.68); min-width: 0; }
+    .metric span { display: block; color: var(--muted); font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; }
+    .metric strong { display: block; margin-top: 5px; font-family: var(--mono); font-size: 13px; color: var(--text); overflow-wrap: anywhere; }
+    .metric small { display: block; margin-top: 3px; font-family: var(--mono); font-size: 9px; color: var(--dim); overflow-wrap: anywhere; }
+    .metric.accent { border-color: rgba(91, 228, 168, 0.36); background: rgba(91, 228, 168, 0.06); }
+    .metric.accent strong { color: var(--accent); }
+    .split-labels { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 5px; color: var(--muted); font-family: var(--mono); font-size: 10px; }
+    .split-labels b { color: var(--text); }
+    .split-bar { display: flex; height: 10px; overflow: hidden; border: 1px solid var(--border); border-radius: 999px; background: #070d1c; }
+    .split-charged { width: 0; background: linear-gradient(90deg, #3b82f6, #52b9ff); transition: width 0.35s ease; }
+    .split-refund { width: 0; background: linear-gradient(90deg, #34d399, #5be4a8); transition: width 0.35s ease; }
+    .response-box {
+      padding: 12px 13px;
+      border-left: 2px solid var(--accent-2);
+      border-radius: 0 10px 10px 0;
+      background: rgba(82, 185, 255, 0.055);
+    }
+    .response-text { margin-top: 5px; color: var(--text); font-size: 13px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .receipt-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .receipt-details > div { padding: 9px 10px; border-radius: 9px; border: 1px solid rgba(45, 70, 124, 0.5); background: rgba(5, 11, 25, 0.5); min-width: 0; }
+    .receipt-details span { display: block; margin-bottom: 3px; color: var(--dim); font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .receipt-details code { color: var(--muted); font-size: 10px; overflow-wrap: anywhere; }
+    .json-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .json-pre {
+      margin: 7px 0 0;
+      padding: 12px;
+      max-height: 310px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #040915;
+      color: #b8cdf2;
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .trace-details { margin-top: 14px; }
+    summary { cursor: pointer; color: var(--muted); font-size: 12px; font-weight: 650; user-select: none; }
+    summary:hover { color: var(--text); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 11px; }
+    th, td { padding: 8px 8px; text-align: left; border-bottom: 1px solid rgba(29, 44, 79, 0.75); vertical-align: top; }
+    th { color: var(--dim); font-size: 9px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; white-space: nowrap; }
+    td { font-family: var(--mono); color: var(--muted); }
+    tbody tr:hover td { background: rgba(82, 185, 255, 0.035); }
+    td strong { color: var(--text); font-weight: 700; }
+    .cell-sub { display: block; margin-top: 2px; color: var(--dim); font-size: 9px; }
+    .empty-cell { padding: 22px 10px; text-align: center; color: var(--dim); }
+    select { margin-bottom: 10px; }
+    .vault-summary { margin-bottom: 12px; }
+    .summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .summary-grid > div { padding: 8px 9px; border-radius: 9px; border: 1px solid rgba(45, 70, 124, 0.5); background: rgba(5, 11, 25, 0.5); min-width: 0; }
+    .summary-grid span { display: block; color: var(--dim); font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .summary-grid strong { display: block; margin-top: 3px; color: var(--text); font-family: var(--mono); font-size: 11px; overflow-wrap: anywhere; }
+    .subpanel { margin-top: 12px; padding: 12px; border-radius: 11px; border: 1px solid rgba(45, 70, 124, 0.55); background: rgba(5, 11, 25, 0.45); }
+    details.subpanel > summary { margin-bottom: 10px; }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 9px; }
+    .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 9px; }
+    .hint { margin-top: 3px; color: var(--dim); font-family: var(--mono); font-size: 9px; min-height: 13px; }
+    .event-feed { display: grid; gap: 4px; max-height: 390px; overflow: auto; padding-right: 3px; }
+    .event-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 9px; align-items: start; padding: 8px 5px; border-bottom: 1px solid rgba(29, 44, 79, 0.55); }
+    .event-summary { color: var(--text); font-family: var(--mono); font-size: 10px; line-height: 1.45; overflow-wrap: anywhere; }
+    .event-meta { margin-top: 2px; color: var(--dim); font-family: var(--mono); font-size: 9px; }
+    .judge-card, .dev-card { margin-bottom: 16px; }
+    table.judge-table { min-width: 720px; }
+    .judge-table td:first-child { color: var(--accent-2); }
+    .dev-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .snippet-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .snippet-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .dev-grid .json-pre { margin-top: 0; max-height: 210px; }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 4px 0;
+      color: var(--dim);
+      font-family: var(--mono);
+      font-size: 10px;
+    }
+    @media (max-width: 1120px) {
+      .deployment-card { grid-template-columns: 1fr; }
+      .main-grid { grid-template-columns: 1fr; }
+      .pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .meta-strip { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .receipt-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pipeline { grid-template-columns: 1fr; }
+      .stage { min-height: auto; }
+      .dev-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .shell { padding: 14px 12px 28px; }
+      .card { padding: 14px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .receipt-details, .summary-grid, .two-col, .three-col { grid-template-columns: 1fr; }
+      .contract-box { align-items: flex-start; flex-direction: column; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div>
-        <h1>Orbit402 — Stellar Soroban x402 AI Gateway</h1>
-        <div class="mono" id="meta">Loading gateway state...</div>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="orbitGrad" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#5be4a8" />
+              <stop offset="1" stop-color="#52b9ff" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="24" cy="24" rx="20" ry="9" transform="rotate(-28 24 24)" stroke="#2d467c" stroke-width="2" />
+          <ellipse cx="24" cy="24" rx="13" ry="5.5" transform="rotate(38 24 24)" stroke="#1d2c4f" stroke-width="1.5" />
+          <circle cx="24" cy="24" r="6.2" fill="url(#orbitGrad)" />
+          <circle cx="39" cy="13" r="2.7" fill="#5be4a8" />
+          <circle cx="9" cy="36" r="1.8" fill="#52b9ff" />
+        </svg>
+        <div>
+          <div class="brand-title">Orbit402 <span class="brand-tag">LIVE INSPECTOR</span></div>
+          <div class="brand-sub">Stellar Soroban x402 · metered AI inference with atomic escrow refunds</div>
+        </div>
       </div>
-      <span class="badge" id="modeBadge">MODE</span>
+      <div class="top-badges">
+        <span class="badge green" id="liveBadge"><span class="live-dot"></span> GATEWAY LIVE</span>
+        <span class="badge blue" id="networkBadge">STELLAR TESTNET</span>
+        <span class="badge" id="modeBadge">LOADING MODE</span>
+      </div>
     </header>
 
-    <div class="grid">
-      <div class="card"><div class="kpi-label">Agent Escrow Balance</div><div class="kpi-val" id="kpiBal">-</div><div class="mono" id="kpiLimits"></div></div>
-      <div class="card"><div class="kpi-label">Settled Calls / Volume</div><div class="kpi-val" id="kpiSettled">-</div><div class="mono" id="kpiTokens"></div></div>
-      <div class="card"><div class="kpi-label">Unused Escrow Refunded</div><div class="kpi-val" id="kpiRefund">-</div><div class="mono">Auto change-return on every call</div></div>
-      <div class="card"><div class="kpi-label">Blocked Guardrail Attacks</div><div class="kpi-val" id="kpiBlocked">-</div><div class="mono" id="kpiFreeze"></div></div>
-    </div>
-
-    <div class="card">
-      <div class="row">
-        <div>
-          <h3 style="margin-bottom:4px">Automated 5-Step Judge &amp; Buyer Verification</h3>
-          <div class="mono">Executes metered 402-&gt;Sign-&gt;200 + auto-refund, replay 409 block, rogue provider 403 block, per-call cap 403 block, and upstream 502 full refund.</div>
+    <section class="card deployment-card" aria-labelledby="deploymentTitle">
+      <div class="deployment-main">
+        <div class="eyebrow"><span class="live-dot"></span> VERIFIED TESTNET DEPLOYMENT</div>
+        <h1 id="deploymentTitle">Live on Stellar Testnet</h1>
+        <div class="contract-box">
+          <div style="min-width:0">
+            <div class="field-label">VERIFIED CONTRACT ID</div>
+            <code class="contract-id" id="verifiedContractId">CB6KVKYI7GF3HRHUKHE3652SSMQQE7D7GRJ42NA62FGJKIQVQS4ZKG5L</code>
+          </div>
+          <button class="btn small ghost" type="button" onclick="copyById('verifiedContractId', this)">Copy ID</button>
         </div>
-        <div class="row">
-          <span id="judgeSummary" class="pill info">READY</span>
-          <button id="runJudgeBtn" class="hero" onclick="runJudgeVerification()">Run Full 5-Step Judge Verification</button>
+        <div class="meta-strip">
+          <div>
+            <span class="meta-label">Network</span>
+            <span id="verifiedNetwork">Stellar Testnet</span>
+          </div>
+          <div>
+            <span class="meta-label">Optimized WASM</span>
+            <span id="verifiedWasm">18,935 bytes · 7fa66c18…961e</span>
+          </div>
+          <div>
+            <span class="meta-label">Active Gateway</span>
+            <span id="activeContractLine">Loading…</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <a class="btn primary" id="stellarExpertLink" href="https://stellar.expert/explorer/testnet/contract/CB6KVKYI7GF3HRHUKHE3652SSMQQE7D7GRJ42NA62FGJKIQVQS4ZKG5L" target="_blank" rel="noopener noreferrer">Stellar Expert ↗</a>
+          <a class="btn ghost" id="stellarLabLink" href="https://lab.stellar.org/r/testnet/contract/CB6KVKYI7GF3HRHUKHE3652SSMQQE7D7GRJ42NA62FGJKIQVQS4ZKG5L" target="_blank" rel="noopener noreferrer">Stellar Lab ↗</a>
+          <a class="btn ghost" href="https://github.com/nooobkevin/orbit402" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
         </div>
       </div>
-      <div id="judgeTableWrap" style="display:none">
-        <table>
+      <div class="proof-panel">
+        <div class="proof-head">
+          <span class="field-label">VERIFIED LIFECYCLE TXS</span>
+          <span class="badge green">7 / 7 VERIFIED</span>
+        </div>
+        <div class="proof-list" id="proofList">
+          <div class="proof-item"><span class="proof-label">Loading proof transactions…</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Live protocol metrics">
+      <div class="kpi-card accent">
+        <div class="kpi-label">Cumulative Auto-Refunded</div>
+        <div class="kpi-value" id="kpiRefundStroops">0 stroops</div>
+        <div class="kpi-sub" id="kpiRefundSub">0.00000 USDC · 0.0% of reserved escrow</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Settled Calls</div>
+        <div class="kpi-value" id="kpiSettledCalls">0</div>
+        <div class="kpi-sub" id="kpiSettledSub">0.00000 USDC volume · 0 tokens</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Active Vault Balance</div>
+        <div class="kpi-value" id="kpiBalance">0.00000 USDC</div>
+        <div class="kpi-sub" id="kpiVaultSub">Loading vault…</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Guardrails Enforced</div>
+        <div class="kpi-value" id="kpiBlocked">0</div>
+        <div class="kpi-sub" id="kpiBlockedSub">0 error refunds · kill-switch off</div>
+      </div>
+    </section>
+
+    <main class="main-grid">
+      <div class="stack">
+        <section class="card inspector-card" aria-labelledby="inspectorTitle">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">LIVE PLAYGROUND</div>
+              <h2 id="inspectorTitle">HTTP 402 → Soroban Escrow → Refund</h2>
+            </div>
+            <span class="badge blue" id="signingBadge">SERVER-SIDE DEMO SIGNER</span>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="prompt">Prompt · POST /v1/chat/completions</label>
+              <textarea id="prompt" rows="3" oninput="renderSnippets()">Translate to English: Stellar Soroban enables sub-cent metered AI agent payments with automatic unused-escrow refunds.</textarea>
+            </div>
+            <div class="field">
+              <label for="model">Model</label>
+              <input id="model" type="text" value="hy-mt3-1.8b" oninput="renderSnippets()" />
+              <label for="maxTokens" style="margin-top:9px">Max tokens</label>
+              <input id="maxTokens" type="number" min="16" max="2048" value="180" oninput="renderSnippets()" />
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="runFlowBtn" class="btn primary big" type="button" onclick="runMeteredCall()">Run Live 402 → Refund Flow</button>
+            <button class="btn ghost" type="button" onclick="runUpstreamError()">Test 502 Refund</button>
+            <button class="btn ghost" type="button" onclick="runReplayAttack()">Replay 409</button>
+            <button class="btn ghost" type="button" onclick="runRogueProviderAttack()">Rogue Provider 403</button>
+            <button class="btn ghost" type="button" onclick="runOverCapAttack()">Cap 403</button>
+            <button class="btn danger-ghost" type="button" onclick="toggleFreeze()">Toggle Freeze</button>
+          </div>
+
+          <div class="progress-wrap" aria-hidden="true"><div class="progress-fill" id="flowProgress"></div></div>
+
+          <ol class="pipeline" id="pipeline" aria-label="x402 payment lifecycle stages">
+            <li class="stage" id="stage-1" data-state="idle">
+              <div class="stage-top"><span class="stage-index">01</span><span class="stage-state" id="stageState-1">IDLE</span></div>
+              <div class="stage-title">HTTP 402 Challenge</div>
+              <div class="stage-detail" id="stageDetail-1">POST /v1/chat/completions without X-PAYMENT</div>
+            </li>
+            <li class="stage" id="stage-2" data-state="idle">
+              <div class="stage-top"><span class="stage-index">02</span><span class="stage-state" id="stageState-2">IDLE</span></div>
+              <div class="stage-title">Soroban <code>reserve_call</code></div>
+              <div class="stage-detail" id="stageDetail-2">Ed25519 authorization + escrow lock</div>
+            </li>
+            <li class="stage" id="stage-3" data-state="idle">
+              <div class="stage-top"><span class="stage-index">03</span><span class="stage-state" id="stageState-3">IDLE</span></div>
+              <div class="stage-title">LLM Response</div>
+              <div class="stage-detail" id="stageDetail-3">Upstream inference + token usage</div>
+            </li>
+            <li class="stage" id="stage-4" data-state="idle">
+              <div class="stage-top"><span class="stage-index">04</span><span class="stage-state" id="stageState-4">IDLE</span></div>
+              <div class="stage-title">Soroban <code>settle_call</code></div>
+              <div class="stage-detail" id="stageDetail-4">Exact metered token charge</div>
+            </li>
+            <li class="stage" id="stage-5" data-state="idle">
+              <div class="stage-top"><span class="stage-index">05</span><span class="stage-state" id="stageState-5">IDLE</span></div>
+              <div class="stage-title">Auto Refund + Receipt</div>
+              <div class="stage-detail" id="stageDetail-5">Unused escrow returned atomically</div>
+            </li>
+          </ol>
+
+          <div class="status-line" id="flowStatus" aria-live="polite">Ready. Click “Run Live 402 → Refund Flow” to watch the full payment lifecycle.</div>
+        </section>
+
+        <section class="card receipt-card" aria-labelledby="receiptHeading">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">VISUAL RECEIPT</div>
+              <h2 id="receiptHeading">Latest Metered Settlement</h2>
+            </div>
+            <span class="badge green" id="receiptModeBadge">X-PAYMENT-RESPONSE</span>
+          </div>
+
+          <div id="receiptEmpty" class="empty-state">Run a metered call to inspect reserved vs. charged vs. auto-refunded stroops, token usage, refund percentage, and the exact receipt JSON returned in <code>X-PAYMENT-RESPONSE</code>.</div>
+          <div id="receiptError" class="error-box" hidden></div>
+
+          <div id="receiptVisual" class="receipt-visual" hidden>
+            <div class="receipt-head">
+              <div>
+                <div class="eyebrow">SETTLED · EXACT TOKEN METERING</div>
+                <div class="receipt-model" id="receiptModel">—</div>
+              </div>
+              <span class="badge green" id="receiptRefundBadge">0% REFUNDED</span>
+            </div>
+            <div class="receipt-metrics">
+              <div class="metric">
+                <span>Reserved Escrow</span>
+                <strong id="receiptReserved">—</strong>
+                <small id="receiptReservedAsset">—</small>
+              </div>
+              <div class="metric">
+                <span>Charged</span>
+                <strong id="receiptCharged">—</strong>
+                <small id="receiptChargedAsset">—</small>
+              </div>
+              <div class="metric accent">
+                <span>Auto-Refunded</span>
+                <strong id="receiptRefunded">—</strong>
+                <small id="receiptRefundedAsset">—</small>
+              </div>
+              <div class="metric">
+                <span>Tokens Billed</span>
+                <strong id="receiptTokens">—</strong>
+                <small id="receiptTokenSplit">—</small>
+              </div>
+            </div>
+            <div>
+              <div class="split-labels">
+                <span>Charged <b id="receiptChargedPct">0%</b></span>
+                <span>Refunded <b id="receiptRefundPct">0%</b></span>
+              </div>
+              <div class="split-bar" aria-label="Escrow split between charged and refunded">
+                <div id="receiptChargedBar" class="split-charged"></div>
+                <div id="receiptRefundBar" class="split-refund"></div>
+              </div>
+            </div>
+            <div class="response-box">
+              <div class="eyebrow">LLM RESPONSE</div>
+              <div class="response-text" id="receiptResponseText">—</div>
+            </div>
+            <div class="receipt-details">
+              <div><span>Request ID</span><code id="receiptRequestId">—</code></div>
+              <div><span>Settlement TX</span><code id="receiptSettlementTx">—</code></div>
+              <div><span>Response Hash</span><code id="receiptResponseHash">—</code></div>
+              <div><span>Provider</span><code id="receiptProvider">—</code></div>
+            </div>
+            <div>
+              <div class="json-head">
+                <span class="eyebrow">RECEIPT JSON</span>
+                <button class="btn small ghost" type="button" onclick="copyById('receiptJson', this)">Copy JSON</button>
+              </div>
+              <pre id="receiptJson" class="json-pre">{}</pre>
+            </div>
+          </div>
+
+          <details class="trace-details">
+            <summary>Raw protocol trace</summary>
+            <div class="json-head" style="margin-top:8px">
+              <span class="eyebrow">LAST EXECUTION TRACE</span>
+              <button class="btn small ghost" type="button" onclick="copyById('trace', this)">Copy Trace</button>
+            </div>
+            <pre id="trace" class="json-pre">Click “Run Live 402 → Refund Flow” to execute a live HTTP 402 → Stellar Ed25519 signature → reserve_call → inference → settle_call → auto-refund cycle.</pre>
+          </details>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card" aria-labelledby="settlementsTitle">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">LIVE LEDGER</div>
+              <h2 id="settlementsTitle">Recent Settlements</h2>
+            </div>
+            <span class="badge" id="receiptCountBadge">0 SETTLED</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Request / Settlement TX</th>
+                  <th>Tokens</th>
+                  <th>Charged</th>
+                  <th>Refunded</th>
+                  <th>Refund %</th>
+                </tr>
+              </thead>
+              <tbody id="receiptsBody">
+                <tr><td colspan="6" class="empty-cell">No settlements yet. Run the live flow to populate receipts.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="vaultTitle">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">AGENT GUARDRAILS</div>
+              <h2 id="vaultTitle">Vault Controls</h2>
+            </div>
+            <span class="badge green" id="vaultStateBadge">ACTIVE</span>
+          </div>
+
+          <label class="field-label" for="vaultSelect">Active agent vault</label>
+          <select id="vaultSelect" onchange="onSelectVault()"></select>
+          <div class="vault-summary" id="vaultSummary">Loading vault state…</div>
+
+          <div class="subpanel">
+            <div class="field-label">Update limits · POST /api/demo/limits</div>
+            <div class="two-col" style="margin-top:8px">
+              <div class="field">
+                <label for="limitMaxPerCall">Max / call (stroops)</label>
+                <input id="limitMaxPerCall" type="number" min="1" step="10000" oninput="updateLimitHints()" />
+                <div class="hint" id="limitMaxHint"></div>
+              </div>
+              <div class="field">
+                <label for="limitDaily">24h limit (stroops)</label>
+                <input id="limitDaily" type="number" min="1" step="50000" oninput="updateLimitHints()" />
+                <div class="hint" id="limitDailyHint"></div>
+              </div>
+            </div>
+            <div class="action-row">
+              <button class="btn primary small" type="button" onclick="updateVaultLimits()">Update Limits</button>
+              <button class="btn ghost small" type="button" onclick="depositFunds()">+0.5 Deposit</button>
+              <button class="btn danger-ghost small" type="button" onclick="toggleFreeze()">Toggle Freeze</button>
+            </div>
+            <div class="status-line small" id="limitsStatus"></div>
+          </div>
+
+          <details class="subpanel">
+            <summary>Create custom agent vault</summary>
+            <div class="three-col" style="margin-top:10px">
+              <div class="field">
+                <label for="newMaxPerCall">Max / call</label>
+                <input id="newMaxPerCall" type="number" min="1" value="300000" />
+              </div>
+              <div class="field">
+                <label for="newDailyLimit">Daily limit</label>
+                <input id="newDailyLimit" type="number" min="1" value="1500000" />
+              </div>
+              <div class="field">
+                <label for="newDeposit">Initial deposit</label>
+                <input id="newDeposit" type="number" min="0" value="5000000" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:9px">
+              <label for="newAgentPub">Custom agent public key · optional</label>
+              <input id="newAgentPub" type="text" placeholder="G… · leave blank to generate a managed demo keypair" />
+            </div>
+            <button class="btn primary small" type="button" onclick="createCustomVault()">Create Custom Vault</button>
+            <div class="status-line small" id="vaultStatus"></div>
+          </details>
+        </section>
+
+        <section class="card" aria-labelledby="eventsTitle">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">SOROBAN MIRROR</div>
+              <h2 id="eventsTitle">Escrow Event Feed</h2>
+            </div>
+            <span class="badge" id="eventCountBadge">0 EVENTS</span>
+          </div>
+          <div id="events" class="event-feed">
+            <div class="empty-state">No escrow events yet.</div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <section class="card judge-card" aria-labelledby="judgeTitle">
+      <div class="card-head">
+        <div>
+          <div class="eyebrow">AUTOMATED VERIFICATION</div>
+          <h2 id="judgeTitle">5-Step Judge Verification</h2>
+          <div class="kpi-sub" style="margin-top:5px">Runs metered 402 → sign → 200 + auto-refund, replay 409, rogue provider 403, per-call cap 403, and upstream 502 full refund.</div>
+        </div>
+        <div class="action-row">
+          <span id="judgeSummary" class="badge blue">READY</span>
+          <button id="runJudgeBtn" class="btn primary" type="button" onclick="runJudgeVerification()">Run Full 5-Step Verification</button>
+        </div>
+      </div>
+      <div id="judgeTableWrap" class="table-wrap" hidden>
+        <table class="judge-table">
           <thead>
             <tr>
               <th style="width:42px">#</th>
-              <th style="width:26%">Verification Check</th>
-              <th style="width:24%">Expected</th>
+              <th style="width:27%">Verification Check</th>
+              <th style="width:25%">Expected</th>
               <th>Observed</th>
-              <th style="width:84px">Result</th>
+              <th style="width:80px">Result</th>
             </tr>
           </thead>
           <tbody id="judgeTableBody"></tbody>
         </table>
       </div>
-    </div>
+    </section>
 
-    <div class="cols">
-      <div>
-        <div class="card">
-          <h3>Live x402 Handshake Playground</h3>
-          <div class="form-grid" style="grid-template-columns:1fr 120px;margin-bottom:8px">
-            <div>
-              <label class="kpi-label" for="prompt">Prompt (OpenAI /v1/chat/completions)</label>
-              <textarea id="prompt" rows="3" oninput="renderSnippets()">Translate to English: Stellar Soroban enables sub-cent metered AI agent payments with automatic escrow refunds.</textarea>
-            </div>
-            <div>
-              <label class="kpi-label" for="maxTokens">Max Tokens</label>
-              <input id="maxTokens" type="number" min="16" max="2048" value="180" oninput="renderSnippets()" />
+    <section class="card dev-card" aria-labelledby="devTitle">
+      <div class="card-head">
+        <div>
+          <div class="eyebrow">DEVELOPER TOOLS</div>
+          <h2 id="devTitle">Reproduce in Your Terminal</h2>
+        </div>
+        <span class="badge">NO PRIVATE KEYS EXPOSED TO BROWSER</span>
+      </div>
+      <div class="dev-grid">
+        <div>
+          <div class="snippet-head">
+            <span class="field-label" id="curlSnippetLabel">Ready-to-run curl command</span>
+            <div class="snippet-actions">
+              <button class="btn small ghost" type="button" onclick="prepareFreshSignedCurl()">Sign Fresh 200 curl</button>
+              <button class="btn small ghost" type="button" onclick="copyById('curlSnippet', this)">Copy curl</button>
             </div>
           </div>
-          <div style="margin-top:8px">
-            <button onclick="runMeteredCall()">1. Metered Call (402 -&gt; Sign -&gt; 200)</button>
-            <button class="sec" onclick="runReplayAttack()">2. Replay Attack (409)</button>
-            <button class="warn" onclick="runRogueProviderAttack()">3. Rogue Provider (403)</button>
-            <button class="warn" onclick="runOverCapAttack()">4. Per-Call Cap Block (403)</button>
-            <button class="warn" onclick="runUpstreamError()">5. Upstream 502 Refund</button>
-            <button class="danger" onclick="toggleFreeze()">6. Toggle Kill-Switch</button>
+          <pre id="curlSnippet" class="json-pre">Loading curl snippet…</pre>
+        </div>
+        <div>
+          <div class="snippet-head">
+            <span class="field-label">Orbit402 CLI command</span>
+            <button class="btn small ghost" type="button" onclick="copyById('cliSnippet', this)">Copy CLI</button>
           </div>
-
-          <div class="subpanel">
-            <div class="snippet-head">
-              <span class="kpi-label" id="curlSnippetLabel">Ready-to-Run curl Command (Discovery 402 / Last Request)</span>
-              <div>
-                <button class="sec sm" onclick="prepareFreshSignedCurl()">Sign Fresh 200 curl</button>
-                <button class="sm" id="copyCurlBtn" onclick="copyText('curlSnippet', 'copyCurlBtn')">Copy curl</button>
-              </div>
-            </div>
-            <pre id="curlSnippet">Loading curl snippet...</pre>
-
-            <div class="snippet-head" style="margin-top:12px">
-              <span class="kpi-label">Ready-to-Run Orbit402 CLI Command</span>
-              <button class="sm" id="copyCliBtn" onclick="copyText('cliSnippet', 'copyCliBtn')">Copy CLI</button>
-            </div>
-            <pre id="cliSnippet">Loading CLI snippet...</pre>
-          </div>
-
-          <h4>Protocol Trace</h4>
-          <pre id="trace">Click "Run Full 5-Step Judge Verification" or "Metered Call" to execute a live HTTP 402 -&gt; Stellar Ed25519 signature -&gt; metered settlement -&gt; change-refund cycle.</pre>
+          <pre id="cliSnippet" class="json-pre">Loading CLI snippet…</pre>
         </div>
       </div>
+    </section>
 
-      <div>
-        <div class="card">
-          <h3>Agent Vault &amp; Guardrail Controls</h3>
-          <label class="kpi-label" for="vaultSelect">Active Agent Vault</label>
-          <select id="vaultSelect" onchange="onSelectVault()"></select>
-
-          <div class="subpanel">
-            <div class="kpi-label" style="margin-bottom:8px">Update Active Vault Limits (POST /api/demo/limits)</div>
-            <div class="form-grid">
-              <div>
-                <label class="mono" for="limitMaxPerCall">Max Per Call (stroops)</label>
-                <input id="limitMaxPerCall" type="number" min="1" step="10000" oninput="updateLimitHints()" />
-                <div class="mono" id="limitMaxHint"></div>
-              </div>
-              <div>
-                <label class="mono" for="limitDaily">24h Daily Limit (stroops)</label>
-                <input id="limitDaily" type="number" min="1" step="50000" oninput="updateLimitHints()" />
-                <div class="mono" id="limitDailyHint"></div>
-              </div>
-            </div>
-            <div style="margin-top:8px">
-              <button onclick="updateVaultLimits()">Update Limits</button>
-              <button class="sec" onclick="depositFunds()">+0.5 USDC Deposit</button>
-              <button class="danger" onclick="toggleFreeze()">Toggle Freeze</button>
-            </div>
-            <div class="status-note" id="limitsStatus"></div>
-          </div>
-
-          <div class="subpanel">
-            <div class="kpi-label" style="margin-bottom:8px">Create Custom Agent Vault (POST /api/demo/vault)</div>
-            <div class="form-grid-3">
-              <div>
-                <label class="mono" for="newMaxPerCall">Max/Call (stroops)</label>
-                <input id="newMaxPerCall" type="number" min="1" value="300000" />
-              </div>
-              <div>
-                <label class="mono" for="newDailyLimit">Daily Limit</label>
-                <input id="newDailyLimit" type="number" min="1" value="1500000" />
-              </div>
-              <div>
-                <label class="mono" for="newDeposit">Initial Deposit</label>
-                <input id="newDeposit" type="number" min="0" value="5000000" />
-              </div>
-            </div>
-            <div style="margin-top:8px">
-              <label class="mono" for="newAgentPub">Custom Agent Stellar Public Key (optional — blank generates keypair)</label>
-              <input id="newAgentPub" type="text" placeholder="G... (leave blank for managed demo keypair)" />
-            </div>
-            <div style="margin-top:8px">
-              <button onclick="createCustomVault()">Create Custom Agent Vault</button>
-            </div>
-            <div class="status-note" id="vaultStatus"></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Soroban Escrow Event Feed</h3>
-          <div id="events" style="max-height:360px;overflow:auto"></div>
-        </div>
-      </div>
-    </div>
+    <footer class="footer">
+      <span>Orbit402 · Stellar Hacks: Full Orbit · Soroban + HTTP 402</span>
+      <span id="footerMode">Loading gateway mode…</span>
+    </footer>
   </div>
 
   <script>
     let state = null;
     let selectedAgent = null;
     let lastXPayment = null;
+    let lastSignedAuth = null;
     let lastCurlRequest = null;
+    let lastReceipt = null;
+    let lastResponse = null;
+    let lastTrace = null;
+    let flowRunning = false;
+    let initialized = false;
+    let refreshTimer = null;
 
-    const fmtUsdc = (stroops) => (Number(BigInt(stroops || 0)) / 1e7).toFixed(5) + ' USDC';
-
-    function escapeHtml(text) {
-      return String(text)
+    function escapeHtml(value) {
+      return String(value ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    function shellQuote(text) {
-      return "'" + String(text).replace(/'/g, "'\\''") + "'";
+    function shellQuote(value) {
+      return "'" + String(value).replace(/'/g, "'\\''") + "'";
+    }
+
+    function fmtStroops(value) {
+      const n = BigInt(value || 0);
+      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function fmtUnits(value, decimals = 7) {
+      const n = BigInt(value || 0);
+      const negative = n < 0n;
+      const abs = negative ? -n : n;
+      const base = 10n ** BigInt(decimals);
+      const whole = abs / base;
+      const fraction = (abs % base).toString().padStart(decimals, '0').slice(0, 5);
+      return `${negative ? '-' : ''}${whole}.${fraction}`;
+    }
+
+    function assetCode() {
+      return state?.ledger?.assetCode || 'USDC';
+    }
+
+    function fmtAsset(value) {
+      return `${fmtUnits(value)} ${assetCode()}`;
+    }
+
+    function pct(part, whole) {
+      const w = BigInt(whole || 0);
+      if (w <= 0n) return 0;
+      return Number((BigInt(part || 0) * 10000n) / w) / 100;
+    }
+
+    function fmtPct(part, whole) {
+      return `${pct(part, whole).toFixed(1)}%`;
+    }
+
+    function shortHash(value, head = 8, tail = 6) {
+      const s = String(value || '');
+      if (!s) return '—';
+      if (s.length <= head + tail + 1) return s;
+      return `${s.slice(0, head)}…${s.slice(-tail)}`;
+    }
+
+    function fmtTime(unix) {
+      if (!unix) return '—';
+      return new Date(Number(unix) * 1000).toLocaleTimeString([], { hour12: false });
+    }
+
+    function wait(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    function isManagedAgent(agent) {
+      return Boolean(agent && (state?.managedAgents || []).includes(agent));
     }
 
     function getActiveVault() {
-      if (!state || !state.ledger.vaults.length) return null;
+      if (!state?.ledger?.vaults?.length) return null;
       return state.ledger.vaults.find((vault) => vault.agent === selectedAgent) || state.ledger.vaults[0];
     }
 
-    function getActiveSignerAgent() {
+    function requireManagedVault() {
       const vault = getActiveVault();
-      if (vault && state?.managedAgentSecrets?.[vault.agent]) return vault.agent;
-      return state?.demoAgentPublicKey;
+      if (!vault) throw new Error('No agent vault is available.');
+      if (!isManagedAgent(vault.agent)) {
+        throw new Error('This vault uses an external agent key. Select a managed demo vault or create a custom managed vault; private keys are never exposed to the browser.');
+      }
+      return vault;
+    }
+
+    function setText(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    }
+
+    function setFlowStatus(message, tone = 'neutral') {
+      const el = document.getElementById('flowStatus');
+      if (!el) return;
+      el.textContent = message;
+      el.className = `status-line${tone === 'success' ? ' success' : tone === 'error' ? ' error' : ''}`;
+    }
+
+    function setStage(index, status, detail) {
+      const stage = document.getElementById(`stage-${index}`);
+      const stateEl = document.getElementById(`stageState-${index}`);
+      const detailEl = document.getElementById(`stageDetail-${index}`);
+      if (!stage) return;
+      stage.dataset.state = status;
+      if (stateEl) {
+        stateEl.textContent = status === 'active' ? 'RUNNING' : status === 'done' ? 'COMPLETE' : status === 'error' ? 'FAILED' : 'IDLE';
+      }
+      if (detail !== undefined && detailEl) detailEl.textContent = detail;
+      const doneCount = document.querySelectorAll('.stage[data-state="done"]').length;
+      const progress = document.getElementById('flowProgress');
+      if (progress) progress.style.width = `${Math.min(100, (doneCount / 5) * 100)}%`;
+    }
+
+    function resetPipeline() {
+      const defaults = {
+        1: 'POST /v1/chat/completions without X-PAYMENT',
+        2: 'Ed25519 authorization + escrow lock',
+        3: 'Upstream inference + token usage',
+        4: 'Exact metered token charge',
+        5: 'Unused escrow returned atomically',
+      };
+      for (let i = 1; i <= 5; i += 1) setStage(i, 'idle', defaults[i]);
+      const progress = document.getElementById('flowProgress');
+      if (progress) progress.style.width = '0%';
+    }
+
+    function hideReceipt() {
+      const empty = document.getElementById('receiptEmpty');
+      const error = document.getElementById('receiptError');
+      const visual = document.getElementById('receiptVisual');
+      if (empty) {
+        empty.hidden = false;
+        empty.textContent = 'Executing live HTTP 402 → reserve_call → LLM → settle_call → auto-refund flow…';
+      }
+      if (error) error.hidden = true;
+      if (visual) visual.hidden = true;
+    }
+
+    function renderErrorCard(message) {
+      const empty = document.getElementById('receiptEmpty');
+      const error = document.getElementById('receiptError');
+      if (empty) empty.hidden = true;
+      if (error) {
+        error.hidden = false;
+        error.textContent = message;
+      }
+    }
+
+    function renderTrace(trace) {
+      const el = document.getElementById('trace');
+      if (el) el.textContent = JSON.stringify(trace, null, 2);
+    }
+
+    function decodeReceiptHeader(response) {
+      const header = response.headers.get('x-payment-response');
+      if (!header) return null;
+      try {
+        const binary = atob(header);
+        const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+        return JSON.parse(new TextDecoder().decode(bytes));
+      } catch {
+        return null;
+      }
+    }
+
+    function renderReceipt(receipt, response, quote, auth) {
+      if (!receipt) return;
+      const empty = document.getElementById('receiptEmpty');
+      const error = document.getElementById('receiptError');
+      const visual = document.getElementById('receiptVisual');
+      if (empty) empty.hidden = true;
+      if (error) error.hidden = true;
+      if (visual) visual.hidden = false;
+
+      const reserved = BigInt(receipt.reservedAmount || 0);
+      const charged = BigInt(receipt.chargedAmount || 0);
+      const refunded = BigInt(receipt.refundedAmount || 0);
+      const totalTokens = Number(receipt.promptTokens || 0) + Number(receipt.completionTokens || 0);
+      const chargedPct = pct(charged, reserved);
+      const refundedPct = pct(refunded, reserved);
+      const modelName = response?.model || quote?.model || (document.getElementById('model')?.value || 'hy-mt3-1.8b');
+
+      setText('receiptModel', `${modelName} · ${auth?.agent ? shortHash(auth.agent, 10, 6) : 'agent'} → ${shortHash(receipt.provider, 10, 6)}`);
+      setText('receiptRefundBadge', `${refundedPct.toFixed(1)}% ESCROW REFUNDED`);
+      setText('receiptReserved', `${fmtStroops(reserved)} stroops`);
+      setText('receiptReservedAsset', fmtAsset(reserved));
+      setText('receiptCharged', `${fmtStroops(charged)} stroops`);
+      setText('receiptChargedAsset', fmtAsset(charged));
+      setText('receiptRefunded', `${fmtStroops(refunded)} stroops`);
+      setText('receiptRefundedAsset', fmtAsset(refunded));
+      setText('receiptTokens', String(totalTokens));
+      setText('receiptTokenSplit', `${receipt.promptTokens} prompt + ${receipt.completionTokens} completion`);
+      setText('receiptChargedPct', `${chargedPct.toFixed(1)}%`);
+      setText('receiptRefundPct', `${refundedPct.toFixed(1)}%`);
+      const chargedBar = document.getElementById('receiptChargedBar');
+      const refundBar = document.getElementById('receiptRefundBar');
+      if (chargedBar) chargedBar.style.width = `${Math.max(0, Math.min(100, chargedPct))}%`;
+      if (refundBar) refundBar.style.width = `${Math.max(0, Math.min(100, refundedPct))}%`;
+
+      const responseText =
+        response?.choices?.[0]?.message?.content ||
+        'Response text appears here after a live run. This receipt was restored from the gateway ledger.';
+      setText('receiptResponseText', responseText);
+      setText('receiptRequestId', receipt.requestId || '—');
+      setText('receiptSettlementTx', receipt.settlementTxHash || '—');
+      setText('receiptResponseHash', receipt.responseHash || '—');
+      setText('receiptProvider', receipt.provider || '—');
+      setText('receiptJson', JSON.stringify(receipt, null, 2));
     }
 
     function updateLimitHints() {
-      const maxVal = document.getElementById('limitMaxPerCall').value;
-      const dailyVal = document.getElementById('limitDaily').value;
-      document.getElementById('limitMaxHint').textContent = maxVal ? fmtUsdc(maxVal) : '';
-      document.getElementById('limitDailyHint').textContent = dailyVal ? fmtUsdc(dailyVal) : '';
+      const maxValue = document.getElementById('limitMaxPerCall')?.value;
+      const dailyValue = document.getElementById('limitDaily')?.value;
+      setText('limitMaxHint', maxValue ? fmtAsset(maxValue) : '');
+      setText('limitDailyHint', dailyValue ? fmtAsset(dailyValue) : '');
     }
 
     function buildCurlSnippet({ body, xPaymentHeader, label }) {
@@ -245,283 +1140,535 @@
         `curl -i -X POST ${shellQuote(origin + '/v1/chat/completions')}`,
         `  -H 'Content-Type: application/json'`,
       ];
-      if (xPaymentHeader) {
-        parts.push(`  -H ${shellQuote('X-PAYMENT: ' + xPaymentHeader)}`);
-      }
+      if (xPaymentHeader) parts.push(`  -H ${shellQuote('X-PAYMENT: ' + xPaymentHeader)}`);
       parts.push(`  -d ${shellQuote(JSON.stringify(body))}`);
-      document.getElementById('curlSnippetLabel').textContent = label || 'Ready-to-Run curl Command';
-      document.getElementById('curlSnippet').textContent = parts.join(' \\\n');
+      setText('curlSnippetLabel', label || 'Ready-to-run curl command');
+      setText('curlSnippet', parts.join(' \\\n'));
     }
 
     function renderSnippets() {
-      const content = document.getElementById('prompt').value;
-      const maxTokens = Number(document.getElementById('maxTokens').value || 180);
-      const body = { model: 'hy-mt3-1.8b', messages: [{ role: 'user', content }], max_tokens: maxTokens };
+      const content = document.getElementById('prompt')?.value || '';
+      const maxTokens = Number(document.getElementById('maxTokens')?.value || 180);
+      const model = (document.getElementById('model')?.value || 'hy-mt3-1.8b').trim() || 'hy-mt3-1.8b';
+      const body = { model, messages: [{ role: 'user', content }], max_tokens: maxTokens };
+
       if (lastCurlRequest) {
         buildCurlSnippet(lastCurlRequest);
       } else {
         buildCurlSnippet({
           body,
           xPaymentHeader: null,
-          label: 'Ready-to-Run curl Command (Unauthenticated HTTP 402 Quote Discovery)',
+          label: 'Ready-to-run curl command · unauthenticated HTTP 402 quote discovery',
         });
       }
-      const activeVault = getActiveVault();
-      const secret = (activeVault && state?.managedAgentSecrets?.[activeVault.agent]) || state?.demoAgentSecret || '<YOUR_STELLAR_SECRET_S...>';
-      const cliCmd = [
-        'node src/cli.mjs',
-        `--url ${shellQuote(window.location.origin)}`,
-        `--secret ${shellQuote(secret)}`,
-        `--max-tokens ${maxTokens}`,
-        `--prompt ${shellQuote(content)}`,
-      ].join(' \\\n  ');
-      document.getElementById('cliSnippet').textContent = cliCmd;
+
+      const cliCommand = [
+        `ORBIT402_AGENT_SECRET='<YOUR_STELLAR_SECRET_S...>' \\`,
+        '  node src/cli.mjs \\',
+        `  --url ${shellQuote(window.location.origin)} \\`,
+        `  --model ${shellQuote(model)} \\`,
+        `  --max-tokens ${maxTokens} \\`,
+        `  --prompt ${shellQuote(content)}`,
+      ].join('\n');
+      setText('cliSnippet', cliCommand);
     }
 
-    async function copyText(elementId, buttonId) {
-      const text = document.getElementById(elementId).textContent;
-      const btn = document.getElementById(buttonId);
-      const original = btn.textContent;
+    async function copyText(text, button) {
+      const original = button?.textContent || 'Copy';
       try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
+        if (navigator.clipboard?.writeText) {
           await navigator.clipboard.writeText(text);
         } else {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
+          const area = document.createElement('textarea');
+          area.value = text;
+          document.body.appendChild(area);
+          area.select();
           document.execCommand('copy');
-          document.body.removeChild(ta);
+          document.body.removeChild(area);
         }
-        btn.textContent = 'Copied!';
-        setTimeout(() => { btn.textContent = original; }, 1400);
+        if (button) {
+          button.textContent = 'Copied';
+          setTimeout(() => { button.textContent = original; }, 1400);
+        }
       } catch {
-        btn.textContent = 'Copy Failed';
-        setTimeout(() => { btn.textContent = original; }, 1400);
+        if (button) {
+          button.textContent = 'Copy failed';
+          setTimeout(() => { button.textContent = original; }, 1400);
+        }
       }
     }
 
-    async function refresh() {
-      const r = await fetch('/api/state');
-      state = await r.json();
-      if (!selectedAgent || !state.ledger.vaults.some((vault) => vault.agent === selectedAgent)) {
-        selectedAgent = state.demoAgentPublicKey || state.ledger.vaults[0]?.agent;
+    async function copyById(id, button) {
+      const el = document.getElementById(id);
+      if (el) await copyText(el.textContent || el.value || '', button);
+    }
+
+    function eventTone(type) {
+      if (type === 'settled' || type === 'refunded' || type === 'deposit' || type === 'vault_new') return 'green';
+      if (type === 'reserved') return 'blue';
+      if (type === 'blocked') return 'red';
+      if (type === 'frozen') return 'amber';
+      return '';
+    }
+
+    function summarizeEvent(event) {
+      const time = fmtTime(event.timestamp);
+      switch (event.type) {
+        case 'reserved':
+          return `Locked ${fmtStroops(event.maxAmount)} stroops · request ${shortHash(event.requestId, 10, 6)}`;
+        case 'settled': {
+          const reserved = BigInt(event.chargedAmount || 0) + BigInt(event.refundedAmount || 0);
+          return `Charged ${fmtStroops(event.chargedAmount)} · refunded ${fmtStroops(event.refundedAmount)} (${fmtPct(event.refundedAmount, reserved)})`;
+        }
+        case 'blocked':
+          return `${event.code} · ${event.reason}`;
+        case 'refunded':
+          return `Full refund ${fmtStroops(event.refundedAmount)} stroops · ${event.reason || 'refund'}`;
+        case 'vault_new':
+          return `Vault created · balance ${fmtStroops(event.balance)} stroops`;
+        case 'deposit':
+          return `Deposit +${fmtStroops(event.amount)} stroops · balance ${fmtStroops(event.balance)}`;
+        case 'frozen':
+          return event.frozen ? 'Agent vault frozen by owner kill-switch' : 'Agent vault unfrozen';
+        case 'limits_updated':
+          return `Limits updated · cap ${fmtStroops(event.maxPerCall)} · daily ${fmtStroops(event.dailyLimit)}`;
+        default:
+          return `${time} · ${JSON.stringify(event).slice(0, 120)}`;
       }
-      const selectEl = document.getElementById('vaultSelect');
-      selectEl.innerHTML = state.ledger.vaults.map((vault, idx) => {
-        const tag = vault.agent === state.demoAgentPublicKey ? 'Default Demo' : (state.managedAgentSecrets?.[vault.agent] ? 'Custom Managed' : 'Custom External');
-        const label = `#${idx + 1} ${vault.agent.slice(0, 10)}...${vault.agent.slice(-6)} (${tag} | ${fmtUsdc(vault.balance)})`;
-        return `<option value="${escapeHtml(vault.agent)}" ${vault.agent === selectedAgent ? 'selected' : ''}>${escapeHtml(label)}</option>`;
+    }
+
+    function renderProof(deployment) {
+      if (!deployment) return;
+      setText('verifiedContractId', deployment.contractId);
+      setText('verifiedNetwork', deployment.networkLabel);
+      setText('verifiedWasm', `${deployment.wasmBytes.toLocaleString()} bytes · ${shortHash(deployment.wasmSha256, 8, 6)}`);
+      setText('networkBadge', deployment.activeNetworkLabel.toUpperCase());
+      const expertLink = document.getElementById('stellarExpertLink');
+      const labLink = document.getElementById('stellarLabLink');
+      if (expertLink) expertLink.href = deployment.explorerContractUrl;
+      if (labLink) labLink.href = deployment.labContractUrl;
+
+      const activeLine = state?.deployment?.activeContractMatchesVerified
+        ? `${state.mode.toUpperCase()} · matches verified contract`
+        : `${state.mode.toUpperCase()} · ${shortHash(state.contractId, 8, 6)} mirror namespace`;
+      const activeEl = document.getElementById('activeContractLine');
+      if (activeEl) {
+        activeEl.textContent = activeLine;
+        activeEl.title = state?.contractId || '';
+      }
+
+      const proofList = document.getElementById('proofList');
+      if (!proofList) return;
+      proofList.innerHTML = deployment.transactions.map((tx) => {
+        const url = `https://stellar.expert/explorer/testnet/tx/${encodeURIComponent(tx.txHash)}`;
+        return [
+          `<a class="proof-item" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">`,
+          `<span class="proof-label">${escapeHtml(tx.label)}</span>`,
+          `<span class="proof-hash">${escapeHtml(shortHash(tx.txHash, 6, 6))} ↗</span>`,
+          `<span class="proof-detail">${escapeHtml(tx.detail)}</span>`,
+          '</a>',
+        ].join('');
       }).join('');
-
-      const v = getActiveVault();
-      const st = state.ledger.stats;
-      document.getElementById('modeBadge').textContent = state.mode.toUpperCase() + ' | ' + state.upstreamUrl;
-      document.getElementById('meta').textContent = `Contract: ${state.ledger.contractId} | Active Agent: ${v.agent.slice(0, 12)}... (${state.ledger.vaults.length} vault${state.ledger.vaults.length === 1 ? '' : 's'})`;
-      document.getElementById('kpiBal').textContent = fmtUsdc(v.balance);
-      document.getElementById('kpiLimits').textContent = `Cap: ${fmtUsdc(v.maxPerCall)}/call | Daily: ${fmtUsdc(v.windowSpent)} / ${fmtUsdc(v.dailyLimit)}`;
-      document.getElementById('kpiSettled').textContent = `${st.totalSettledCalls} (${fmtUsdc(st.totalSettledVolume)})`;
-      document.getElementById('kpiTokens').textContent = `${st.totalTokensBilled} tokens metered`;
-      document.getElementById('kpiRefund').textContent = fmtUsdc(st.totalChangeRefunded);
-      document.getElementById('kpiBlocked').textContent = String(st.totalBlockedAttempts);
-      document.getElementById('kpiFreeze').textContent = v.frozen ? 'STATUS: FROZEN (KILL-SWITCH ON)' : 'STATUS: ACTIVE';
-
-      document.getElementById('limitMaxPerCall').value = v.maxPerCall;
-      document.getElementById('limitDaily').value = v.dailyLimit;
-      updateLimitHints();
-
-      document.getElementById('events').innerHTML = state.ledger.recentEvents.map(e =>
-        `<div class="evt"><b>[${escapeHtml(e.type.toUpperCase())}]</b> ${escapeHtml(JSON.stringify(e).slice(0, 210))}</div>`
-      ).join('');
-      renderSnippets();
     }
 
-    function log(msg) { document.getElementById('trace').textContent = msg; }
+    function renderReceiptsTable(receipts) {
+      const body = document.getElementById('receiptsBody');
+      if (!body) return;
+      if (!receipts.length) {
+        body.innerHTML = '<tr><td colspan="6" class="empty-cell">No settlements yet. Run the live flow to populate receipts.</td></tr>';
+        return;
+      }
+      body.innerHTML = receipts.map((receipt) => {
+        const totalTokens = Number(receipt.promptTokens || 0) + Number(receipt.completionTokens || 0);
+        const reserved = receipt.reservedAmount || (BigInt(receipt.chargedAmount || 0) + BigInt(receipt.refundedAmount || 0)).toString();
+        const refundPct = pct(receipt.refundedAmount, reserved);
+        const tone = refundPct > 0 ? 'green' : '';
+        return [
+          '<tr>',
+          `<td>${escapeHtml(fmtTime(receipt.settledAt))}</td>`,
+          `<td><strong title="${escapeHtml(receipt.requestId)}">${escapeHtml(shortHash(receipt.requestId, 8, 6))}</strong>`,
+          `<span class="cell-sub" title="${escapeHtml(receipt.settlementTxHash)}">${escapeHtml(shortHash(receipt.settlementTxHash, 8, 6))}</span></td>`,
+          `<td>${escapeHtml(`${receipt.promptTokens}+${receipt.completionTokens} = ${totalTokens}`)}</td>`,
+          `<td>${escapeHtml(fmtStroops(receipt.chargedAmount))}</td>`,
+          `<td>${escapeHtml(fmtStroops(receipt.refundedAmount))}<span class="cell-sub">${escapeHtml(fmtAsset(receipt.refundedAmount))}</span></td>`,
+          `<td><span class="badge ${tone}">${escapeHtml(`${refundPct.toFixed(1)}%`)}</span></td>`,
+          '</tr>',
+        ].join('');
+      }).join('');
+    }
+
+    function renderEvents(events) {
+      const feed = document.getElementById('events');
+      if (!feed) return;
+      if (!events.length) {
+        feed.innerHTML = '<div class="empty-state">No escrow events yet.</div>';
+        return;
+      }
+      feed.innerHTML = events.map((event) => [
+        '<div class="event-row">',
+        `<span class="badge ${eventTone(event.type)}">${escapeHtml(event.type.toUpperCase())}</span>`,
+        '<div>',
+        `<div class="event-summary">${escapeHtml(summarizeEvent(event))}</div>`,
+        `<div class="event-meta">${escapeHtml(fmtTime(event.timestamp))} · ${escapeHtml(event.id || '')}</div>`,
+        '</div>',
+        '</div>',
+      ].join('')).join('');
+    }
+
+    async function refresh({ silent = false } = {}) {
+      const response = await fetch('/api/state', { cache: 'no-store' });
+      if (!response.ok) throw new Error(`Gateway state HTTP ${response.status}`);
+      state = await response.json();
+
+      const vaults = state.ledger?.vaults || [];
+      if (!selectedAgent || !vaults.some((vault) => vault.agent === selectedAgent)) {
+        selectedAgent = state.demoAgentPublicKey || vaults[0]?.agent || null;
+      }
+
+      const vault = getActiveVault();
+      const stats = state.ledger?.stats || {};
+      const deployment = state.deployment;
+
+      setText('modeBadge', `${String(state.mode || 'local').toUpperCase()} MODE`);
+      setText('footerMode', `${state.networkLabel || state.network || 'Stellar Testnet'} · ${deployment?.settlementBackend || state.mode || 'local'} · ${shortHash(state.contractId, 8, 6)}`);
+      renderProof(deployment);
+
+      const select = document.getElementById('vaultSelect');
+      if (select) {
+        select.innerHTML = vaults.map((item, index) => {
+          let tag = 'External';
+          if (item.agent === state.demoAgentPublicKey) tag = 'Default Demo';
+          else if (isManagedAgent(item.agent)) tag = 'Custom Managed';
+          const label = `#${index + 1} ${shortHash(item.agent, 8, 6)} · ${tag} · ${fmtUnits(item.balance)} ${assetCode()}${item.frozen ? ' · FROZEN' : ''}`;
+          return `<option value="${escapeHtml(item.agent)}" ${item.agent === selectedAgent ? 'selected' : ''}>${escapeHtml(label)}</option>`;
+        }).join('');
+      }
+
+      if (vault) {
+        const totalReserved = BigInt(stats.totalSettledVolume || 0) + BigInt(stats.totalChangeRefunded || 0);
+        setText('kpiRefundStroops', `${fmtStroops(stats.totalChangeRefunded || 0)} stroops`);
+        setText('kpiRefundSub', `${fmtAsset(stats.totalChangeRefunded || 0)} · ${fmtPct(stats.totalChangeRefunded || 0, totalReserved)} of reserved escrow`);
+        setText('kpiSettledCalls', String(stats.totalSettledCalls || 0));
+        setText('kpiSettledSub', `${fmtAsset(stats.totalSettledVolume || 0)} volume · ${fmtStroops(stats.totalTokensBilled || 0)} tokens`);
+        setText('kpiBalance', fmtAsset(vault.balance));
+        setText('kpiVaultSub', `Locked ${fmtStroops(vault.locked)} stroops · cap ${fmtAsset(vault.maxPerCall)}/call`);
+        setText('kpiBlocked', String(stats.totalBlockedAttempts || 0));
+        setText('kpiBlockedSub', `${stats.totalRefundedCalls || 0} error refunds · ${vault.frozen ? 'KILL-SWITCH ON' : 'kill-switch off'}`);
+
+        const vaultStateBadge = document.getElementById('vaultStateBadge');
+        if (vaultStateBadge) {
+          vaultStateBadge.textContent = vault.frozen ? 'FROZEN' : 'ACTIVE';
+          vaultStateBadge.className = `badge ${vault.frozen ? 'red' : 'green'}`;
+        }
+
+        const summary = document.getElementById('vaultSummary');
+        if (summary) {
+          summary.innerHTML = [
+            '<div class="summary-grid">',
+            `<div><span>Balance</span><strong>${escapeHtml(fmtAsset(vault.balance))}</strong></div>`,
+            `<div><span>Locked</span><strong>${escapeHtml(fmtStroops(vault.locked))} stroops</strong></div>`,
+            `<div><span>Per-call cap</span><strong>${escapeHtml(fmtAsset(vault.maxPerCall))}</strong></div>`,
+            `<div><span>24h spent</span><strong>${escapeHtml(fmtAsset(vault.windowSpent))} / ${escapeHtml(fmtAsset(vault.dailyLimit))}</strong></div>`,
+            '</div>',
+          ].join('');
+        }
+
+        const activeEl = document.activeElement;
+        const maxInput = document.getElementById('limitMaxPerCall');
+        const dailyInput = document.getElementById('limitDaily');
+        if (maxInput && activeEl?.id !== 'limitMaxPerCall') maxInput.value = vault.maxPerCall;
+        if (dailyInput && activeEl?.id !== 'limitDaily') dailyInput.value = vault.dailyLimit;
+        updateLimitHints();
+      }
+
+      const receipts = state.ledger?.recentReceipts || [];
+      setText('receiptCountBadge', `${stats.totalSettledCalls || 0} SETTLED`);
+      renderReceiptsTable(receipts);
+      if (!lastReceipt && receipts.length > 0) {
+        lastReceipt = receipts[0];
+        renderReceipt(receipts[0], null, null, { agent: receipts[0].agent });
+      }
+
+      const events = state.ledger?.recentEvents || [];
+      setText('eventCountBadge', `${events.length} EVENTS`);
+      renderEvents(events);
+      renderSnippets();
+
+      if (!initialized) {
+        initialized = true;
+        startAutoRefresh();
+      }
+    }
+
+    function startAutoRefresh() {
+      if (refreshTimer) return;
+      refreshTimer = setInterval(() => {
+        if (!flowRunning && !document.hidden) {
+          refresh({ silent: true }).catch(() => {});
+        }
+      }, 6000);
+    }
 
     function onSelectVault() {
-      selectedAgent = document.getElementById('vaultSelect').value;
+      const select = document.getElementById('vaultSelect');
+      selectedAgent = select?.value || null;
       lastCurlRequest = null;
-      refresh();
+      lastXPayment = null;
+      refresh({ silent: true }).catch(() => {});
     }
 
-    function setStatusNote(id, message, isError = false) {
-      const el = document.getElementById(id);
-      el.textContent = message;
-      el.className = isError ? 'status-note err' : 'status-note';
+    function setRunButtonsDisabled(disabled) {
+      const button = document.getElementById('runFlowBtn');
+      if (button) button.disabled = disabled;
+      const judgeButton = document.getElementById('runJudgeBtn');
+      if (judgeButton) judgeButton.disabled = disabled;
     }
 
-    async function updateVaultLimits() {
-      const v = getActiveVault();
-      const maxPerCall = document.getElementById('limitMaxPerCall').value;
-      const dailyLimit = document.getElementById('limitDaily').value;
-      const resp = await fetch('/api/demo/limits', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ agent: v.agent, maxPerCall, dailyLimit }),
-      });
-      const data = await resp.json();
-      if (!resp.ok) {
-        setStatusNote('limitsStatus', `Error ${resp.status}: ${data.error} — ${data.message}`, true);
-        log(JSON.stringify({ action: 'UPDATE_LIMITS', status: resp.status, result: data }, null, 2));
-        return;
-      }
-      setStatusNote('limitsStatus', `Updated: ${fmtUsdc(data.vault.maxPerCall)}/call, ${fmtUsdc(data.vault.dailyLimit)}/24h`);
-      log(JSON.stringify({ action: 'UPDATE_LIMITS', status: resp.status, vault: data.vault }, null, 2));
-      await refresh();
-    }
-
-    async function createCustomVault() {
-      const maxPerCall = document.getElementById('newMaxPerCall').value;
-      const dailyLimit = document.getElementById('newDailyLimit').value;
-      const initialDeposit = document.getElementById('newDeposit').value;
-      const agentInput = document.getElementById('newAgentPub').value.trim();
-      const payload = { maxPerCall, dailyLimit, initialDeposit };
-      if (agentInput) payload.agent = agentInput;
-
-      const resp = await fetch('/api/demo/vault', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const data = await resp.json();
-      if (!resp.ok) {
-        setStatusNote('vaultStatus', `Error ${resp.status}: ${data.error} — ${data.message}`, true);
-        log(JSON.stringify({ action: 'CREATE_VAULT', status: resp.status, result: data }, null, 2));
-        return;
-      }
-      selectedAgent = data.agentPublicKey;
-      document.getElementById('newAgentPub').value = '';
-      setStatusNote('vaultStatus', `Created vault ${data.agentPublicKey.slice(0, 12)}... (${fmtUsdc(data.vault.balance)})`);
-      log(JSON.stringify({ action: 'CREATE_VAULT', status: resp.status, result: data }, null, 2));
-      await refresh();
-    }
-
-    async function depositFunds() {
-      const v = getActiveVault();
-      const resp = await fetch('/api/demo/deposit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ agent: v.agent, amount: '5000000' }),
-      });
-      const data = await resp.json();
-      if (resp.ok) {
-        setStatusNote('limitsStatus', `Deposited +0.50000 USDC (balance: ${fmtUsdc(data.vault.balance)})`);
-      } else {
-        setStatusNote('limitsStatus', `Deposit failed: ${data.message}`, true);
-      }
-      await refresh();
-    }
-
-    async function prepareFreshSignedCurl() {
-      const content = document.getElementById('prompt').value;
-      const maxTokens = Number(document.getElementById('maxTokens').value || 180);
-      const body = { model: 'hy-mt3-1.8b', messages: [{ role: 'user', content }], max_tokens: maxTokens };
-      const r1 = await fetch('/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      });
-      const c1 = await r1.json();
-      const quote = c1.accepts[0];
-      const sigResp = await fetch('/api/demo/sign', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          agent: getActiveSignerAgent(),
-          provider: quote.payTo,
-          requestId: quote.requestId,
-          maxAmount: quote.maxAmountRequired,
-          ttlSecs: quote.ttlSecs,
-        }),
-      }).then((res) => res.json());
-      lastCurlRequest = {
-        body,
-        xPaymentHeader: sigResp.xPaymentHeader,
-        label: 'Ready-to-Run curl Command (Fresh Unconsumed Signed X-PAYMENT -> HTTP 200)',
-      };
-      renderSnippets();
-      log(JSON.stringify({ action: 'SIGN_FRESH_CURL', quote, signedAuth: sigResp.auth }, null, 2));
+    function markActiveStageError(message) {
+      if (document.querySelector('.stage[data-state="error"]')) return;
+      const active = document.querySelector('.stage[data-state="active"]');
+      if (!active) return;
+      const index = active.id.replace('stage-', '');
+      setStage(index, 'error', message);
     }
 
     async function runMeteredCall(customPrompt) {
-      const content = customPrompt || document.getElementById('prompt').value;
-      const maxTokens = Number(document.getElementById('maxTokens').value || 180);
-      const body = { model: 'hy-mt3-1.8b', messages: [{ role: 'user', content }], max_tokens: maxTokens };
-      const r1 = await fetch('/v1/chat/completions', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) });
-      const c1 = await r1.json();
-      const quote = c1.accepts[0];
-      const sigResp = await fetch('/api/demo/sign', {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({
-          agent: getActiveSignerAgent(),
-          provider: quote.payTo,
-          requestId: quote.requestId,
-          maxAmount: quote.maxAmountRequired,
-          ttlSecs: quote.ttlSecs,
-        })
-      }).then(r => r.json());
-      lastXPayment = sigResp.xPaymentHeader;
-      lastCurlRequest = {
-        body,
-        xPaymentHeader: lastXPayment,
-        label: 'Last Executed Request curl (Replay will return HTTP 409; click "Sign Fresh 200 curl" for a fresh nonce)',
-      };
-      const r2 = await fetch('/v1/chat/completions', {
-        method:'POST', headers:{'Content-Type':'application/json', 'X-PAYMENT': lastXPayment},
-        body: JSON.stringify(body)
-      });
-      const out = await r2.json();
-      log(JSON.stringify({ step1_http402_quote: quote, step2_signed_auth: sigResp.auth, step3_http_status: r2.status, step4_response: out }, null, 2));
-      await refresh();
+      if (flowRunning) return;
+      flowRunning = true;
+      setRunButtonsDisabled(true);
+      resetPipeline();
+      hideReceipt();
+      const startedAt = performance.now();
+      const trace = { flow: 'HTTP_402_RESERVE_SETTLE_REFUND', startedAt: new Date().toISOString(), steps: [] };
+
+      try {
+        const vault = requireManagedVault();
+        if (vault.frozen) throw new Error('Selected vault is frozen. Use Toggle Freeze to unfreeze before running a metered call.');
+
+        const content = customPrompt ?? (document.getElementById('prompt')?.value || '');
+        const maxTokens = Number(document.getElementById('maxTokens')?.value || 180);
+        const model = (document.getElementById('model')?.value || 'hy-mt3-1.8b').trim() || 'hy-mt3-1.8b';
+        const body = { model, messages: [{ role: 'user', content }], max_tokens: maxTokens };
+
+        setFlowStatus('Executing live x402 handshake…');
+        setStage(1, 'active', 'POST /v1/chat/completions · requesting payment challenge');
+        const challengeResponse = await fetch('/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const challengeJson = await challengeResponse.json();
+        const quote = challengeJson.accepts?.[0];
+        if (challengeResponse.status !== 402 || !quote) {
+          throw new Error(`Expected HTTP 402 challenge, received ${challengeResponse.status}.`);
+        }
+        setStage(1, 'done', `HTTP 402 · escrow quote ${fmtStroops(quote.maxAmountRequired)} stroops (${fmtAsset(quote.maxAmountRequired)}) · TTL ${quote.ttlSecs}s`);
+        trace.steps.push({ step: 1, event: 'http_402_challenge', status: 402, quote });
+        await wait(140);
+
+        setStage(2, 'active', `Signing Ed25519 authorization for request ${shortHash(quote.requestId, 8, 6)}`);
+        const signResponse = await fetch('/api/demo/sign', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            agent: vault.agent,
+            provider: quote.payTo,
+            requestId: quote.requestId,
+            maxAmount: quote.maxAmountRequired,
+            ttlSecs: quote.ttlSecs,
+          }),
+        });
+        const signJson = await signResponse.json();
+        if (!signResponse.ok) {
+          throw new Error(`Server-side demo signer failed (${signResponse.status}): ${signJson.error || signJson.message || 'unknown error'}`);
+        }
+        lastXPayment = signJson.xPaymentHeader;
+        lastSignedAuth = signJson.auth;
+        lastCurlRequest = {
+          body,
+          xPaymentHeader: lastXPayment,
+          label: 'Last executed x402 request curl · request ID consumed; use “Sign Fresh 200 curl” for a new nonce',
+        };
+        setStage(2, 'active', `Submitting X-PAYMENT · locking ${fmtStroops(quote.maxAmountRequired)} stroops via reserve_call`);
+        await wait(140);
+
+        const paidResponse = await fetch('/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-PAYMENT': lastXPayment },
+          body: JSON.stringify(body),
+        });
+        const paidJson = await paidResponse.json();
+        trace.steps.push({ step: 2, event: 'x402_paid_request', status: paidResponse.status, auth: signJson.auth, response: paidJson });
+
+        if (paidResponse.status === 502 && paidJson.error === 'UPSTREAM_INFERENCE_FAILED_REFUNDED') {
+          setStage(2, 'done', `reserve_call locked ${fmtStroops(quote.maxAmountRequired)} stroops`);
+          setStage(3, 'error', 'Upstream inference failure simulated for refund test');
+          setStage(4, 'done', 'settle_call skipped · no tokens billed');
+          setStage(5, 'done', `refund_call returned ${fmtStroops(paidJson.refundedStroops)} stroops · 100% escrow restored`);
+          const refundMessage = `HTTP 502 ${paidJson.error} · ${fmtStroops(paidJson.refundedStroops)} stroops auto-refunded (100% of reservation). Vault locked balance is back to 0.`;
+          setText('receiptEmpty', refundMessage);
+          const empty = document.getElementById('receiptEmpty');
+          if (empty) empty.hidden = false;
+          setFlowStatus(refundMessage, 'success');
+          lastTrace = { ...trace, elapsedMs: Math.round(performance.now() - startedAt) };
+          renderTrace(lastTrace);
+          await refresh({ silent: true });
+          return;
+        }
+
+        if (paidResponse.status !== 200) {
+          setStage(2, 'error', `HTTP ${paidResponse.status} · ${paidJson.error || 'request rejected'}`);
+          throw new Error(`Paid call failed (${paidResponse.status}): ${paidJson.error || paidJson.message || 'unknown error'}`);
+        }
+
+        const receipt = paidJson.orbit402_receipt || decodeReceiptHeader(paidResponse);
+        if (!receipt) throw new Error('Gateway returned HTTP 200 without an X-PAYMENT-RESPONSE receipt.');
+        lastReceipt = receipt;
+        lastResponse = paidJson;
+
+        const afterState = await fetch('/api/state', { cache: 'no-store' }).then((res) => res.json());
+        const reservationEvent = (afterState.ledger?.recentEvents || []).find(
+          (event) => event.type === 'reserved' && event.requestId === receipt.requestId,
+        );
+        const reserveTx = reservationEvent?.txHash || reservationEvent?.simTxHash || '';
+        setStage(2, 'done', `reserve_call locked ${fmtStroops(receipt.reservedAmount)} stroops${reserveTx ? ` · tx ${shortHash(reserveTx, 8, 6)}` : ''}`);
+        await wait(150);
+
+        setStage(3, 'active', `Receiving completion from ${paidJson.model || model}`);
+        await wait(150);
+        const usage = paidJson.usage || {};
+        const totalTokens = Number(usage.total_tokens ?? (Number(receipt.promptTokens) + Number(receipt.completionTokens)));
+        setStage(3, 'done', `${paidJson.model || model} · ${receipt.promptTokens} prompt + ${receipt.completionTokens} completion = ${totalTokens} tokens`);
+        await wait(150);
+
+        setStage(4, 'active', `Metering ${totalTokens} tokens at configured stroop rates`);
+        await wait(150);
+        setStage(4, 'done', `settle_call charged ${fmtStroops(receipt.chargedAmount)} stroops (${fmtAsset(receipt.chargedAmount)}) · tx ${shortHash(receipt.settlementTxHash, 8, 6)}`);
+        await wait(150);
+
+        setStage(5, 'active', 'Returning unused escrow atomically to the agent vault');
+        await wait(170);
+        setStage(5, 'done', `Auto-refunded ${fmtStroops(receipt.refundedAmount)} stroops (${fmtAsset(receipt.refundedAmount)}) · ${fmtPct(receipt.refundedAmount, receipt.reservedAmount)} of reservation`);
+
+        renderReceipt(receipt, paidJson, quote, signJson.auth);
+        lastTrace = { ...trace, elapsedMs: Math.round(performance.now() - startedAt), receipt };
+        renderTrace(lastTrace);
+        await refresh({ silent: true });
+        setFlowStatus(`Flow complete in ${Math.round(performance.now() - startedAt)}ms · ${fmtPct(receipt.refundedAmount, receipt.reservedAmount)} of escrow auto-refunded.`, 'success');
+      } catch (error) {
+        const message = String(error?.message || error);
+        markActiveStageError(message);
+        setFlowStatus(message, 'error');
+        renderErrorCard(message);
+        lastTrace = { ...trace, error: message, elapsedMs: Math.round(performance.now() - startedAt) };
+        renderTrace(lastTrace);
+      } finally {
+        flowRunning = false;
+        setRunButtonsDisabled(false);
+      }
     }
 
     async function runReplayAttack() {
-      if (!lastXPayment) return log('Run a normal metered call first to capture an X-PAYMENT header.');
-      const body = { model:'hy-mt3-1.8b', messages:[{role:'user',content:'replay'}], max_tokens:64 };
-      lastCurlRequest = { body, xPaymentHeader: lastXPayment, label: 'Last Executed Request curl (Replay Attack -> HTTP 409)' };
-      const r = await fetch('/v1/chat/completions', {
-        method:'POST', headers:{'Content-Type':'application/json', 'X-PAYMENT': lastXPayment},
-        body: JSON.stringify(body)
+      if (flowRunning) return;
+      if (!lastXPayment) {
+        const message = 'Run a metered call first to capture an X-PAYMENT header for replay.';
+        setFlowStatus(message, 'error');
+        renderTrace({ attack: 'REPLAY_SAME_REQUEST_ID', result: message });
+        return;
+      }
+      const body = lastCurlRequest?.body || {
+        model: 'hy-mt3-1.8b',
+        messages: [{ role: 'user', content: 'replay attempt' }],
+        max_tokens: 64,
+      };
+      const response = await fetch('/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-PAYMENT': lastXPayment },
+        body: JSON.stringify(body),
       });
-      log(JSON.stringify({ attack:'REPLAY_SAME_REQUEST_ID', status:r.status, result: await r.json() }, null, 2));
-      await refresh();
+      const payload = await response.json();
+      const ok = response.status === 409 && payload.error === 'REPLAY_REQUEST_ID';
+      setFlowStatus(`Replay blocked: HTTP ${response.status} ${payload.error || ''}`, ok ? 'success' : 'error');
+      renderTrace({ attack: 'REPLAY_SAME_REQUEST_ID', status: response.status, result: payload });
+      await refresh({ silent: true });
     }
 
     async function runRogueProviderAttack() {
-      const body = { model:'hy-mt3-1.8b', messages:[{role:'user',content:'rogue provider test'}], max_tokens:64 };
-      const sigResp = await fetch('/api/demo/sign', {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({
-          agent: getActiveSignerAgent(),
-          provider: state.demoRogueProviderPublicKey,
-          maxAmount: '100000',
-          ttlSecs: 120,
-        })
-      }).then(r => r.json());
-      lastCurlRequest = { body, xPaymentHeader: sigResp.xPaymentHeader, label: 'Last Executed Request curl (Rogue Provider -> HTTP 403)' };
-      const r = await fetch('/v1/chat/completions', {
-        method:'POST', headers:{'Content-Type':'application/json', 'X-PAYMENT': sigResp.xPaymentHeader},
-        body: JSON.stringify(body)
-      });
-      log(JSON.stringify({ attack:'ROGUE_PROVIDER_NOT_ALLOWLISTED', status:r.status, result: await r.json() }, null, 2));
-      await refresh();
+      if (flowRunning) return;
+      try {
+        const vault = requireManagedVault();
+        const body = { model: 'hy-mt3-1.8b', messages: [{ role: 'user', content: 'rogue provider guardrail check' }], max_tokens: 64 };
+        const signResponse = await fetch('/api/demo/sign', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            agent: vault.agent,
+            provider: state.demoRogueProviderPublicKey,
+            maxAmount: '100000',
+            ttlSecs: 120,
+          }),
+        });
+        const signJson = await signResponse.json();
+        if (!signResponse.ok) throw new Error(signJson.message || signJson.error || 'Signing failed');
+        lastCurlRequest = {
+          body,
+          xPaymentHeader: signJson.xPaymentHeader,
+          label: 'Last executed curl · rogue provider guardrail check',
+        };
+        const response = await fetch('/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-PAYMENT': signJson.xPaymentHeader },
+          body: JSON.stringify(body),
+        });
+        const payload = await response.json();
+        const ok = response.status === 403 && payload.error === 'PROVIDER_NOT_ALLOWED';
+        setFlowStatus(`Rogue provider ${ok ? 'blocked' : 'check'}: HTTP ${response.status} ${payload.error || ''}`, ok ? 'success' : 'error');
+        renderTrace({ attack: 'ROGUE_PROVIDER_NOT_ALLOWED', status: response.status, result: payload });
+        await refresh({ silent: true });
+      } catch (error) {
+        const message = String(error?.message || error);
+        setFlowStatus(message, 'error');
+        renderTrace({ attack: 'ROGUE_PROVIDER_NOT_ALLOWED', error: message });
+      }
     }
 
     async function runOverCapAttack() {
-      const v = getActiveVault();
-      const overAmount = (BigInt(v.maxPerCall) + 100000n).toString();
-      const body = { model:'hy-mt3-1.8b', messages:[{role:'user',content:'oversized spend'}], max_tokens:64 };
-      const sigResp = await fetch('/api/demo/sign', {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ agent: getActiveSignerAgent(), maxAmount: overAmount, ttlSecs: 120 })
-      }).then(r => r.json());
-      lastCurlRequest = { body, xPaymentHeader: sigResp.xPaymentHeader, label: 'Last Executed Request curl (Per-Call Cap Exceeded -> HTTP 403)' };
-      const r = await fetch('/v1/chat/completions', {
-        method:'POST', headers:{'Content-Type':'application/json', 'X-PAYMENT': sigResp.xPaymentHeader},
-        body: JSON.stringify(body)
-      });
-      log(JSON.stringify({ attack:'EXCEED_PER_CALL_CAP', status:r.status, result: await r.json() }, null, 2));
-      await refresh();
+      if (flowRunning) return;
+      try {
+        const vault = requireManagedVault();
+        const overCapAmount = (BigInt(vault.maxPerCall) + 100000n).toString();
+        const body = { model: 'hy-mt3-1.8b', messages: [{ role: 'user', content: 'over-cap guardrail check' }], max_tokens: 64 };
+        const signResponse = await fetch('/api/demo/sign', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            agent: vault.agent,
+            maxAmount: overCapAmount,
+            ttlSecs: 120,
+          }),
+        });
+        const signJson = await signResponse.json();
+        if (!signResponse.ok) throw new Error(signJson.message || signJson.error || 'Signing failed');
+        lastCurlRequest = {
+          body,
+          xPaymentHeader: signJson.xPaymentHeader,
+          label: 'Last executed curl · per-call cap guardrail check',
+        };
+        const response = await fetch('/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-PAYMENT': signJson.xPaymentHeader },
+          body: JSON.stringify(body),
+        });
+        const payload = await response.json();
+        const ok = response.status === 403 && payload.error === 'EXCEEDS_PER_CALL_LIMIT';
+        setFlowStatus(`Over-cap request ${ok ? 'blocked' : 'check'}: HTTP ${response.status} ${payload.error || ''}`, ok ? 'success' : 'error');
+        renderTrace({ attack: 'EXCEED_PER_CALL_CAP', requested: overCapAmount, cap: vault.maxPerCall, status: response.status, result: payload });
+        await refresh({ silent: true });
+      } catch (error) {
+        const message = String(error?.message || error);
+        setFlowStatus(message, 'error');
+        renderTrace({ attack: 'EXCEED_PER_CALL_CAP', error: message });
+      }
     }
 
     async function runUpstreamError() {
@@ -529,49 +1676,181 @@
     }
 
     async function toggleFreeze() {
-      const v = getActiveVault();
-      await fetch('/api/demo/freeze', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ agent: v.agent, frozen: !v.frozen }) });
-      await refresh();
+      if (flowRunning) return;
+      const vault = getActiveVault();
+      if (!vault) return;
+      const response = await fetch('/api/demo/freeze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ agent: vault.agent, frozen: !vault.frozen }),
+      });
+      const payload = await response.json();
+      if (response.ok) {
+        setFlowStatus(`Vault ${payload.vault.frozen ? 'FROZEN' : 'ACTIVE'}`, payload.vault.frozen ? 'error' : 'success');
+      } else {
+        setFlowStatus(payload.message || payload.error || 'Freeze toggle failed', 'error');
+      }
+      await refresh({ silent: true });
+    }
+
+    async function updateVaultLimits() {
+      const vault = getActiveVault();
+      if (!vault) return;
+      const maxPerCall = document.getElementById('limitMaxPerCall')?.value;
+      const dailyLimit = document.getElementById('limitDaily')?.value;
+      const response = await fetch('/api/demo/limits', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ agent: vault.agent, maxPerCall, dailyLimit }),
+      });
+      const payload = await response.json();
+      if (!response.ok) {
+        setText('limitsStatus', `Error ${response.status}: ${payload.error} — ${payload.message}`);
+        renderTrace({ action: 'UPDATE_LIMITS', status: response.status, result: payload });
+        return;
+      }
+      setText('limitsStatus', `Updated: ${fmtAsset(payload.vault.maxPerCall)}/call · ${fmtAsset(payload.vault.dailyLimit)}/24h`);
+      renderTrace({ action: 'UPDATE_LIMITS', status: response.status, vault: payload.vault });
+      await refresh({ silent: true });
+    }
+
+    async function depositFunds() {
+      const vault = getActiveVault();
+      if (!vault) return;
+      const response = await fetch('/api/demo/deposit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ agent: vault.agent, amount: '5000000' }),
+      });
+      const payload = await response.json();
+      if (response.ok) {
+        setText('limitsStatus', `Deposited +0.50000 ${assetCode()} · balance ${fmtAsset(payload.vault.balance)}`);
+      } else {
+        setText('limitsStatus', `Deposit failed: ${payload.message || payload.error}`);
+      }
+      await refresh({ silent: true });
+    }
+
+    async function createCustomVault() {
+      const payload = {
+        maxPerCall: document.getElementById('newMaxPerCall')?.value,
+        dailyLimit: document.getElementById('newDailyLimit')?.value,
+        initialDeposit: document.getElementById('newDeposit')?.value,
+      };
+      const agentInput = (document.getElementById('newAgentPub')?.value || '').trim();
+      if (agentInput) payload.agent = agentInput;
+
+      const response = await fetch('/api/demo/vault', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        setText('vaultStatus', `Error ${response.status}: ${data.error} — ${data.message}`);
+        renderTrace({ action: 'CREATE_VAULT', status: response.status, result: data });
+        return;
+      }
+      selectedAgent = data.agentPublicKey;
+      const agentInputEl = document.getElementById('newAgentPub');
+      if (agentInputEl) agentInputEl.value = '';
+      setText('vaultStatus', `Created vault ${shortHash(data.agentPublicKey, 10, 6)} · ${fmtAsset(data.vault.balance)}`);
+      renderTrace({ action: 'CREATE_VAULT', status: response.status, vault: data.vault });
+      await refresh({ silent: true });
+    }
+
+    async function prepareFreshSignedCurl() {
+      if (flowRunning) return;
+      try {
+        const vault = requireManagedVault();
+        const content = document.getElementById('prompt')?.value || '';
+        const maxTokens = Number(document.getElementById('maxTokens')?.value || 180);
+        const model = (document.getElementById('model')?.value || 'hy-mt3-1.8b').trim() || 'hy-mt3-1.8b';
+        const body = { model, messages: [{ role: 'user', content }], max_tokens: maxTokens };
+        const challengeResponse = await fetch('/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const challengeJson = await challengeResponse.json();
+        const quote = challengeJson.accepts?.[0];
+        if (challengeResponse.status !== 402 || !quote) throw new Error('Failed to obtain HTTP 402 quote.');
+        const signResponse = await fetch('/api/demo/sign', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            agent: vault.agent,
+            provider: quote.payTo,
+            requestId: quote.requestId,
+            maxAmount: quote.maxAmountRequired,
+            ttlSecs: quote.ttlSecs,
+          }),
+        });
+        const signJson = await signResponse.json();
+        if (!signResponse.ok) throw new Error(signJson.message || signJson.error || 'Failed to sign authorization.');
+        lastCurlRequest = {
+          body,
+          xPaymentHeader: signJson.xPaymentHeader,
+          label: 'Fresh unconsumed signed curl · execute within TTL for HTTP 200 + auto-refund',
+        };
+        renderSnippets();
+        setFlowStatus('Fresh signed curl ready · unconsumed request ID expires after the quote TTL.', 'success');
+        renderTrace({ action: 'SIGN_FRESH_CURL', quote, signedAuth: signJson.auth });
+      } catch (error) {
+        const message = String(error?.message || error);
+        setFlowStatus(message, 'error');
+        renderTrace({ action: 'SIGN_FRESH_CURL', error: message });
+      }
     }
 
     async function runJudgeVerification() {
-      const btn = document.getElementById('runJudgeBtn');
-      const summaryEl = document.getElementById('judgeSummary');
+      if (flowRunning) return;
+      flowRunning = true;
+      const button = document.getElementById('runJudgeBtn');
+      const summary = document.getElementById('judgeSummary');
       const tableWrap = document.getElementById('judgeTableWrap');
       const tbody = document.getElementById('judgeTableBody');
-      btn.disabled = true;
-      summaryEl.className = 'pill info';
-      summaryEl.textContent = 'RUNNING...';
+      if (button) button.disabled = true;
+      if (summary) {
+        summary.className = 'badge blue';
+        summary.textContent = 'RUNNING…';
+      }
       const startedAt = performance.now();
       const checks = [];
 
       try {
-        await refresh();
-        const agent = getActiveSignerAgent();
-        let vault = state.ledger.vaults.find((item) => item.agent === agent);
-        if (vault && vault.frozen) {
+        await refresh({ silent: true });
+        let vault = getActiveVault();
+        if (!vault) throw new Error('No vault available for verification.');
+        if (!isManagedAgent(vault.agent)) {
+          selectedAgent = state.demoAgentPublicKey;
+          await refresh({ silent: true });
+          vault = getActiveVault();
+        }
+        const agent = vault.agent;
+        if (vault.frozen) {
           await fetch('/api/demo/freeze', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ agent, frozen: false }),
           });
-          await refresh();
+          await refresh({ silent: true });
           vault = state.ledger.vaults.find((item) => item.agent === agent);
         }
 
         const body1 = {
           model: 'hy-mt3-1.8b',
-          messages: [{ role: 'user', content: 'Judge verification: metered Stellar Soroban x402 call with change refund.' }],
+          messages: [{ role: 'user', content: 'Judge verification: metered Stellar Soroban x402 call with automatic change refund.' }],
           max_tokens: 180,
         };
-        const challengeResp = await fetch('/v1/chat/completions', {
+        const challengeResponse = await fetch('/v1/chat/completions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(body1),
         });
-        const challengeJson = await challengeResp.json();
+        const challengeJson = await challengeResponse.json();
         const quote = challengeJson.accepts?.[0];
-        const sign1 = await fetch('/api/demo/sign', {
+        const signResponse = await fetch('/api/demo/sign', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -581,50 +1860,57 @@
             maxAmount: quote.maxAmountRequired,
             ttlSecs: quote.ttlSecs,
           }),
-        }).then((res) => res.json());
+        });
+        const sign1 = await signResponse.json();
         lastXPayment = sign1.xPaymentHeader;
+        lastSignedAuth = sign1.auth;
         lastCurlRequest = {
           body: body1,
           xPaymentHeader: sign1.xPaymentHeader,
-          label: 'Judge Verification Step 1 curl (Signed Metered Request)',
+          label: 'Judge verification curl · signed metered request',
         };
-        const paid1 = await fetch('/v1/chat/completions', {
+        const paidResponse = await fetch('/v1/chat/completions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'X-PAYMENT': sign1.xPaymentHeader },
           body: JSON.stringify(body1),
         });
-        const out1 = await paid1.json();
-        const rcpt = out1.orbit402_receipt;
+        const out1 = await paidResponse.json();
+        const receipt = out1.orbit402_receipt;
         const step1Ok =
-          challengeResp.status === 402 &&
-          paid1.status === 200 &&
-          Boolean(rcpt) &&
-          BigInt(rcpt.chargedAmount) > 0n &&
-          BigInt(rcpt.refundedAmount) > 0n &&
-          BigInt(rcpt.chargedAmount) + BigInt(rcpt.refundedAmount) === BigInt(rcpt.reservedAmount);
+          challengeResponse.status === 402 &&
+          paidResponse.status === 200 &&
+          Boolean(receipt) &&
+          BigInt(receipt.chargedAmount) > 0n &&
+          BigInt(receipt.refundedAmount) > 0n &&
+          BigInt(receipt.chargedAmount) + BigInt(receipt.refundedAmount) === BigInt(receipt.reservedAmount);
         checks.push({
           step: 1,
-          name: '402 -> Sign -> 200 Metered Call + Auto-Refund',
-          expected: '402 quote -> 200 + charged > 0 + refund > 0',
-          observed: `402 -> ${paid1.status} | charged ${rcpt?.chargedAmount || 0}, refunded ${rcpt?.refundedAmount || 0} stroops`,
+          name: '402 → Sign → 200 Metered Call + Auto-Refund',
+          expected: '402 quote → 200 + charged > 0 + refund > 0',
+          observed: `402 → ${paidResponse.status} | charged ${receipt?.chargedAmount || 0}, refunded ${receipt?.refundedAmount || 0} stroops`,
           pass: step1Ok,
         });
+        if (receipt) {
+          lastReceipt = receipt;
+          lastResponse = out1;
+          renderReceipt(receipt, out1, quote, sign1.auth);
+        }
 
-        const replayResp = await fetch('/v1/chat/completions', {
+        const replayResponse = await fetch('/v1/chat/completions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'X-PAYMENT': sign1.xPaymentHeader },
           body: JSON.stringify(body1),
         });
-        const replayJson = await replayResp.json();
+        const replayJson = await replayResponse.json();
         checks.push({
           step: 2,
           name: 'Replay Attack Block',
           expected: 'HTTP 409 REPLAY_REQUEST_ID',
-          observed: `HTTP ${replayResp.status} ${replayJson.error || ''}`,
-          pass: replayResp.status === 409 && replayJson.error === 'REPLAY_REQUEST_ID',
+          observed: `HTTP ${replayResponse.status} ${replayJson.error || ''}`,
+          pass: replayResponse.status === 409 && replayJson.error === 'REPLAY_REQUEST_ID',
         });
 
-        const signRogue = await fetch('/api/demo/sign', {
+        const signRogueResponse = await fetch('/api/demo/sign', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -633,42 +1919,44 @@
             maxAmount: '100000',
             ttlSecs: 120,
           }),
-        }).then((res) => res.json());
-        const rogueResp = await fetch('/v1/chat/completions', {
+        });
+        const signRogue = await signRogueResponse.json();
+        const rogueResponse = await fetch('/v1/chat/completions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'X-PAYMENT': signRogue.xPaymentHeader },
           body: JSON.stringify({ model: 'hy-mt3-1.8b', messages: [{ role: 'user', content: 'rogue check' }], max_tokens: 64 }),
         });
-        const rogueJson = await rogueResp.json();
+        const rogueJson = await rogueResponse.json();
         checks.push({
           step: 3,
           name: 'Rogue Provider Block',
           expected: 'HTTP 403 PROVIDER_NOT_ALLOWED',
-          observed: `HTTP ${rogueResp.status} ${rogueJson.error || ''}`,
-          pass: rogueResp.status === 403 && rogueJson.error === 'PROVIDER_NOT_ALLOWED',
+          observed: `HTTP ${rogueResponse.status} ${rogueJson.error || ''}`,
+          pass: rogueResponse.status === 403 && rogueJson.error === 'PROVIDER_NOT_ALLOWED',
         });
 
         const overCapAmount = (BigInt(vault.maxPerCall) + 100000n).toString();
-        const signCap = await fetch('/api/demo/sign', {
+        const signCapResponse = await fetch('/api/demo/sign', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ agent, maxAmount: overCapAmount, ttlSecs: 120 }),
-        }).then((res) => res.json());
-        const capResp = await fetch('/v1/chat/completions', {
+        });
+        const signCap = await signCapResponse.json();
+        const capResponse = await fetch('/v1/chat/completions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'X-PAYMENT': signCap.xPaymentHeader },
           body: JSON.stringify({ model: 'hy-mt3-1.8b', messages: [{ role: 'user', content: 'cap check' }], max_tokens: 64 }),
         });
-        const capJson = await capResp.json();
+        const capJson = await capResponse.json();
         checks.push({
           step: 4,
           name: 'Per-Call Cap Block',
           expected: 'HTTP 403 EXCEEDS_PER_CALL_LIMIT',
-          observed: `HTTP ${capResp.status} ${capJson.error || ''}`,
-          pass: capResp.status === 403 && capJson.error === 'EXCEEDS_PER_CALL_LIMIT',
+          observed: `HTTP ${capResponse.status} ${capJson.error || ''}`,
+          pass: capResponse.status === 403 && capJson.error === 'EXCEEDS_PER_CALL_LIMIT',
         });
 
-        const preFailState = await fetch('/api/state').then((res) => res.json());
+        const preFailState = await fetch('/api/state', { cache: 'no-store' }).then((res) => res.json());
         const preFailVault = preFailState.ledger.vaults.find((item) => item.agent === agent);
         const errBody = { model: 'hy-mt3-1.8b', messages: [{ role: 'user', content: '__FORCE_UPSTREAM_ERROR__' }], max_tokens: 64 };
         const errChallenge = await fetch('/v1/chat/completions', {
@@ -688,16 +1976,16 @@
             ttlSecs: errQuote.ttlSecs,
           }),
         }).then((res) => res.json());
-        const failResp = await fetch('/v1/chat/completions', {
+        const failResponse = await fetch('/v1/chat/completions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'X-PAYMENT': signErr.xPaymentHeader },
           body: JSON.stringify(errBody),
         });
-        const failJson = await failResp.json();
-        const postFailState = await fetch('/api/state').then((res) => res.json());
+        const failJson = await failResponse.json();
+        const postFailState = await fetch('/api/state', { cache: 'no-store' }).then((res) => res.json());
         const postFailVault = postFailState.ledger.vaults.find((item) => item.agent === agent);
         const step5Ok =
-          failResp.status === 502 &&
+          failResponse.status === 502 &&
           failJson.error === 'UPSTREAM_INFERENCE_FAILED_REFUNDED' &&
           postFailVault.balance === preFailVault.balance &&
           postFailVault.locked === '0';
@@ -705,36 +1993,47 @@
           step: 5,
           name: 'Upstream 502 Full Refund',
           expected: 'HTTP 502 + 100% escrow restored',
-          observed: `HTTP ${failResp.status} ${failJson.error || ''} | refunded=${failJson.refundedStroops || 0}, locked=${postFailVault.locked}`,
+          observed: `HTTP ${failResponse.status} ${failJson.error || ''} | refunded=${failJson.refundedStroops || 0}, locked=${postFailVault.locked}`,
           pass: step5Ok,
         });
 
         const passed = checks.filter((item) => item.pass).length;
         const elapsed = Math.round(performance.now() - startedAt);
-        summaryEl.className = passed === checks.length ? 'pill pass' : 'pill fail';
-        summaryEl.textContent = `${passed}/${checks.length} PASSED (${elapsed}ms)`;
-        tbody.innerHTML = checks.map((item) => `
-          <tr>
-            <td class="mono">${item.step}</td>
-            <td><b>${escapeHtml(item.name)}</b></td>
-            <td class="mono">${escapeHtml(item.expected)}</td>
-            <td class="mono">${escapeHtml(item.observed)}</td>
-            <td><span class="pill ${item.pass ? 'pass' : 'fail'}">${item.pass ? 'PASS' : 'FAIL'}</span></td>
-          </tr>
-        `).join('');
-        tableWrap.style.display = 'block';
-        log(JSON.stringify({ verificationSuite: 'ORBIT402_5_STEP_JUDGE_CHECK', agent, passed, total: checks.length, elapsedMs: elapsed, checks }, null, 2));
-        await refresh();
-      } catch (err) {
-        summaryEl.className = 'pill fail';
-        summaryEl.textContent = 'ERROR';
-        log('Judge verification failed: ' + String(err.message || err));
+        if (summary) {
+          summary.className = `badge ${passed === checks.length ? 'green' : 'red'}`;
+          summary.textContent = `${passed}/${checks.length} PASSED · ${elapsed}ms`;
+        }
+        if (tbody) {
+          tbody.innerHTML = checks.map((item) => [
+            '<tr>',
+            `<td>${escapeHtml(item.step)}</td>`,
+            `<td><strong>${escapeHtml(item.name)}</strong></td>`,
+            `<td>${escapeHtml(item.expected)}</td>`,
+            `<td>${escapeHtml(item.observed)}</td>`,
+            `<td><span class="badge ${item.pass ? 'green' : 'red'}">${item.pass ? 'PASS' : 'FAIL'}</span></td>`,
+            '</tr>',
+          ].join('')).join('');
+        }
+        if (tableWrap) tableWrap.hidden = false;
+        setFlowStatus(`Judge verification ${passed}/${checks.length} passed in ${elapsed}ms.`, passed === checks.length ? 'success' : 'error');
+        await refresh({ silent: true });
+      } catch (error) {
+        const message = String(error?.message || error);
+        if (summary) {
+          summary.className = 'badge red';
+          summary.textContent = 'ERROR';
+        }
+        setFlowStatus(`Judge verification failed: ${message}`, 'error');
+        renderTrace({ verificationSuite: 'ORBIT402_5_STEP_JUDGE_CHECK', error: message });
       } finally {
-        btn.disabled = false;
+        flowRunning = false;
+        if (button) button.disabled = false;
       }
     }
 
-    refresh();
+    refresh().catch((error) => {
+      setFlowStatus(`Failed to load gateway state: ${String(error?.message || error)}`, 'error');
+    });
   </script>
 </body>
 </html>
