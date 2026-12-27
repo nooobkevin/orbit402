@@ -1,0 +1,15 @@
+{
+  "name": "orbit402-gateway",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Stellar Soroban x402 metered AI inference gateway & autonomous agent spending guardrail",
+  "license": "MIT",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "demo": "node src/live-demo.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  }
+}
