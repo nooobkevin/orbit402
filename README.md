@@ -1,3 +1,5 @@
+[![CI](https://github.com/nooobkevin/orbit402/actions/workflows/ci.yml/badge.svg)](https://github.com/nooobkevin/orbit402/actions/workflows/ci.yml)
+
 # Orbit402 — Stellar Soroban x402 Metered AI Inference Gateway & Agent Budget Guardrail
 
 Orbit402 solves two real bottlenecks in autonomous AI agent commerce:
