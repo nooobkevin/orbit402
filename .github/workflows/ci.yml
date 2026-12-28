@@ -115,6 +115,16 @@ jobs:
           rustup default stable
           rustup target add wasm32v1-none
 
+      - name: Install stellar-cli 30.1.0
+        run: |
+          archive=stellar-cli-30.1.0-x86_64-unknown-linux-gnu.tar.gz
+          curl -fsSL --retry 3 -o "/tmp/${archive}" "https://github.com/stellar/stellar-cli/releases/download/v30.1.0/${archive}"
+          echo "3b63e324c205273d06bced9a629b8b797b39bd160c75badfc261cebf0fcba67b  /tmp/${archive}" | sha256sum -c -
+          mkdir -p "$HOME/.local/bin" "$HOME/.config/stellar"
+          tar -xzf "/tmp/${archive}" -C "$HOME/.local/bin"
+          printf '[settings]\ndotenv_parent_resolution = false\n' > "$HOME/.config/stellar/config.toml"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
       - name: Run Soroban contract tests
         working-directory: contracts/budget-escrow
         run: cargo test
@@ -122,5 +132,5 @@ jobs:
       - name: Build optimized Soroban WASM
         working-directory: contracts/budget-escrow
         run: |
-          cargo build --target wasm32v1-none --release
+          stellar contract build --locked
           test -f target/wasm32v1-none/release/orbit402_budget_escrow.wasm
